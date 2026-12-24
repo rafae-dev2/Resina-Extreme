@@ -39,18 +39,15 @@
       </a>
 
       <nav class="header-nav" aria-label="Atalhos da página">
+        <a href="#kits">Kits</a>
         <a href="#video">Vídeo</a>
         <a href="#caracteristicas">Características</a>
         <a href="#amostras">Amostras</a>
-        <a href="#como-pedir">Como pedir</a>
         <a href="#faq">Perguntas</a>
       </nav>
 
-      <a href="https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida"
-         class="btn btn-accent btn-sm header-cta"
-         target="_blank"
-         rel="noopener noreferrer">
-        Consultar oferta
+      <a href="#kits" class="btn btn-accent btn-sm header-cta">
+        Ver kits e ofertas
       </a>
     </div>
   </header>
@@ -179,24 +176,68 @@
 
             <div class="pdp-tags">
               <span class="tag-pill tag-green">Garantia de 7 dias</span>
-              <span class="tag-pill tag-neutral">1 unidade • 500 ml</span>
+              <span class="tag-pill tag-neutral" id="pdpUnitBadge">4 unidades • 2 L</span>
             </div>
 
             <div class="pdp-price-block">
               <div class="pdp-price">
                 <span class="currency">R$</span>
-                <strong>99</strong>
-                <span class="cents">,99*</span>
+                <strong id="pdpPriceWhole">149</strong>
+                <span class="cents" id="pdpPriceCents">,99*</span>
               </div>
+              <p class="pdp-unit-price" id="pdpUnitPrice">Sai por <strong>R$ 37,50</strong> cada frasco de 500 ml</p>
               <p class="pdp-price-note">
-                *Valor de referência da oferta de 1 unidade. Confirme o preço vigente, eventual frete e as opções de pagamento no checkout da Logzz.
+                *Valores de referência das ofertas na Logzz. Confirme preço vigente, eventual frete e cobertura de pagamento na entrega para o seu CEP no checkout.
               </p>
+            </div>
+
+            <div class="kit-selector" role="radiogroup" aria-label="Escolha o seu kit">
+              <div class="kit-selector-head">
+                <strong>Escolha seu kit</strong>
+                <span>Quanto maior o kit, menor o valor por frasco</span>
+              </div>
+              <div class="kit-selector-grid">
+                <button type="button"
+                        class="kit-opt is-active"
+                        data-kit="4"
+                        aria-pressed="true">
+                  <span class="kit-opt-badge">Mais vendido</span>
+                  <strong>Leve 4 (2L)</strong>
+                  <span class="kit-opt-price">R$ 149,99*</span>
+                  <small>R$ 37,50 / frasco</small>
+                </button>
+                <button type="button"
+                        class="kit-opt"
+                        data-kit="6"
+                        aria-pressed="false">
+                  <span class="kit-opt-badge kit-opt-badge-dark">Menor / unid.</span>
+                  <strong>Leve 6 (3L)</strong>
+                  <span class="kit-opt-price">R$ 210,00*</span>
+                  <small>R$ 35,00 / frasco</small>
+                </button>
+                <button type="button"
+                        class="kit-opt"
+                        data-kit="2"
+                        aria-pressed="false">
+                  <strong>Leve 2 (1L)</strong>
+                  <span class="kit-opt-price">R$ 124,99*</span>
+                  <small>R$ 62,50 / frasco</small>
+                </button>
+                <button type="button"
+                        class="kit-opt"
+                        data-kit="1"
+                        aria-pressed="false">
+                  <strong>1 unid. (500 ml)</strong>
+                  <span class="kit-opt-price">R$ 99,00*</span>
+                  <small>Opção para testar</small>
+                </button>
+              </div>
             </div>
 
             <div class="pdp-highlights">
               <h2>Resumo do produto</h2>
               <ul>
-                <li>Frasco de <strong>500 ml</strong> com tampa rosqueável prática.</li>
+                <li>Frascos de <strong>500 ml</strong> com tampa rosqueável prática.</li>
                 <li>Resina <strong>auto brilho finalizadora</strong> para realce visual da pintura.</li>
                 <li>Amostras em <strong>pintura clara, vermelha e escura</strong> com teste de água.</li>
                 <li>Pagamento na entrega (<strong>Cash on Delivery</strong>, sujeito ao CEP).</li>
@@ -218,19 +259,21 @@
 
             <div class="buy-stock">
               <span class="stock-label">Oferta selecionada</span>
-              <strong>1 unidade • Frasco de 500 ml</strong>
+              <strong id="buyBoxTitle">Compre 3 e leve 4 • 2 L</strong>
+              <span class="stock-sub" id="buyBoxSub">R$ 149,99* (R$ 37,50 por frasco)</span>
             </div>
 
             <div class="buy-actions">
-              <a href="https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida"
+              <a id="buyBoxCta"
+                 href="https://entrega.logzz.com.br/pay/meml2wwxl/4-unidades-por-149"
                  class="btn btn-accent btn-lg btn-block"
+                 data-kit-link="true"
                  target="_blank"
                  rel="noopener noreferrer">
                 Ver oferta e condições
               </a>
-              <a href="#video" class="btn btn-outline btn-lg btn-block">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                Ver vídeo completo
+              <a href="#kits" class="btn btn-outline btn-lg btn-block">
+                Comparar todos os kits
               </a>
             </div>
 
@@ -405,7 +448,7 @@
                 <span class="chapter-time">00:23</span>
                 <span class="chapter-copy">
                   <strong>Oferta e condições na Logzz</strong>
-                  <span>R$ 99,99*, pagamento na entrega e garantia de 7 dias</span>
+                  <span>Kits a partir de R$ 35/frasco*, pagamento na entrega e garantia de 7 dias</span>
                 </span>
                 <svg class="chapter-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
               </button>
@@ -417,11 +460,13 @@
 
             <div class="theater-actions">
               <div class="theater-price">
-                <span>1 unidade • 500 ml</span>
-                <strong>R$ 99,99*</strong>
+                <span id="theaterKitLabel">Compre 3 e leve 4 • 2 L</span>
+                <strong id="theaterKitPrice">R$ 149,99*</strong>
               </div>
-              <a href="https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida"
+              <a id="theaterCta"
+                 href="https://entrega.logzz.com.br/pay/meml2wwxl/4-unidades-por-149"
                  class="btn btn-accent btn-lg theater-cta"
+                 data-kit-link="true"
                  target="_blank"
                  rel="noopener noreferrer">
                 Consultar disponibilidade no checkout
@@ -436,6 +481,108 @@
     </section>
 
     <div class="container section-rest-pad">
+      <!-- Seção: Escada de Kits -->
+      <section id="kits" class="content-card kits-section" aria-labelledby="kitsHeading">
+        <div class="kits-head">
+          <div>
+            <h2 id="kitsHeading" class="card-title">Escolha seu kit e economize por frasco</h2>
+            <p class="card-subtitle">Todas as opções com checkout oficial na Logzz, garantia de 7 dias e pagamento somente na entrega (sujeito ao CEP).</p>
+          </div>
+        </div>
+
+        <div class="kits-grid">
+          <article class="kit-card kit-card-featured">
+            <span class="kit-ribbon">Mais vendido</span>
+            <p class="kit-eyebrow">Compre 3 e leve 4</p>
+            <h3 class="kit-card-title">Kit 4 Frascos (2 L)</h3>
+            <div class="kit-card-price">
+              <span class="currency">R$</span><strong>149</strong><span class="cents">,99*</span>
+            </div>
+            <p class="kit-card-unit">Apenas <strong>R$ 37,50</strong> por frasco de 500 ml</p>
+            <ul class="kit-card-list">
+              <li>Ideal para manter o brilho por meses</li>
+              <li>Rende para carro, moto ou mais veículos</li>
+              <li>Pagamento somente na entrega (CEP)</li>
+            </ul>
+            <a href="https://entrega.logzz.com.br/pay/meml2wwxl/4-unidades-por-149"
+               class="btn btn-accent btn-lg btn-block"
+               data-kit-id="4"
+               target="_blank"
+               rel="noopener noreferrer">
+              Pedir Kit 4 Frascos
+            </a>
+          </article>
+
+          <article class="kit-card kit-card-dark">
+            <span class="kit-ribbon kit-ribbon-amber">Menor preço / frasco</span>
+            <p class="kit-eyebrow">Super Pack • Entrega garantida</p>
+            <h3 class="kit-card-title">Kit 6 Frascos (3 L)</h3>
+            <div class="kit-card-price">
+              <span class="currency">R$</span><strong>210</strong><span class="cents">,00*</span>
+            </div>
+            <p class="kit-card-unit">Apenas <strong>R$ 35,00</strong> por frasco de 500 ml</p>
+            <ul class="kit-card-list">
+              <li>Melhor custo por unidade da tabela</li>
+              <li>Indicado para estética, revenda ou família</li>
+              <li>Oferta com entrega garantida na Logzz</li>
+            </ul>
+            <a href="https://entrega.logzz.com.br/pay/meml2wwxl/6-resinas-por-210"
+               class="btn btn-amber btn-lg btn-block"
+               data-kit-id="6"
+               target="_blank"
+               rel="noopener noreferrer">
+              Pedir Super Pack 6
+            </a>
+          </article>
+
+          <article class="kit-card">
+            <p class="kit-eyebrow">Compre 1 e leve 2</p>
+            <h3 class="kit-card-title">Kit 2 Frascos (1 L)</h3>
+            <div class="kit-card-price">
+              <span class="currency">R$</span><strong>124</strong><span class="cents">,99*</span>
+            </div>
+            <p class="kit-card-unit">Sai <strong>R$ 62,50</strong> por frasco de 500 ml</p>
+            <ul class="kit-card-list">
+              <li>Ótimo equilíbrio para uso pessoal</li>
+              <li>1 litro de resina auto brilho</li>
+              <li>Pagamento somente na entrega (CEP)</li>
+            </ul>
+            <a href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-12499"
+               class="btn btn-outline-dark btn-lg btn-block"
+               data-kit-id="2"
+               target="_blank"
+               rel="noopener noreferrer">
+              Pedir Kit 2 Frascos
+            </a>
+          </article>
+
+          <article class="kit-card">
+            <p class="kit-eyebrow">Opção de entrada</p>
+            <h3 class="kit-card-title">1 Frasco (500 ml)</h3>
+            <div class="kit-card-price">
+              <span class="currency">R$</span><strong>99</strong><span class="cents">,00*</span>
+            </div>
+            <p class="kit-card-unit">Valor integral por 1 unidade</p>
+            <ul class="kit-card-list">
+              <li>Perfeito para testar na sua pintura</li>
+              <li>Embalagem prática com tampa rosqueável</li>
+              <li>Pagamento somente na entrega (CEP)</li>
+            </ul>
+            <a href="https://entrega.logzz.com.br/pay/meml2wwxl/kugww-1-por-99"
+               class="btn btn-outline btn-lg btn-block"
+               data-kit-id="1"
+               target="_blank"
+               rel="noopener noreferrer">
+              Pedir 1 Unidade
+            </a>
+          </article>
+        </div>
+
+        <p class="sample-note">
+          *Valores de referência. Confirme preço vigente, eventual frete e disponibilidade de pagamento na entrega para o seu CEP diretamente no checkout da Logzz.
+        </p>
+      </section>
+
       <!-- Seção: Características do produto -->
       <section id="caracteristicas" class="content-card">
         <h2 class="card-title">Características do produto</h2>
@@ -454,7 +601,7 @@
                   <td>Resina auto brilho finalizadora automotiva</td>
                 </tr>
                 <tr>
-                  <th>Volume líquido</th>
+                  <th>Volume por frasco</th>
                   <td>500 ml</td>
                 </tr>
                 <tr>
@@ -462,8 +609,8 @@
                   <td>Frasco com tampa rosqueável</td>
                 </tr>
                 <tr>
-                  <th>Unidades por oferta</th>
-                  <td>1 unidade</td>
+                  <th>Opções de kit</th>
+                  <td>1, 2, 4 ou 6 unidades</td>
                 </tr>
                 <tr>
                   <th>Modo de aplicação</th>
@@ -482,8 +629,8 @@
                   <td>Logzz</td>
                 </tr>
                 <tr>
-                  <th>Valor de referência</th>
-                  <td>R$ 99,99 (confirme no checkout)</td>
+                  <th>Valores de referência</th>
+                  <td>De R$ 99,00 (1 unid.) a R$ 210,00 (6 unid.)</td>
                 </tr>
                 <tr>
                   <th>Forma de cobrança</th>
@@ -571,13 +718,13 @@
       <!-- Seção: Como fazer o pedido -->
       <section id="como-pedir" class="content-card">
         <h2 class="card-title">Como funciona o pedido na Logzz</h2>
-        <p class="card-subtitle">Três etapas simples e transparentes para verificar a oferta de 1 unidade (500 ml).</p>
+        <p class="card-subtitle">Três etapas simples e transparentes para escolher seu kit e consultar o seu CEP.</p>
 
         <div class="steps-row">
           <div class="step-item">
             <span class="step-num">01</span>
-            <strong>Acesse o checkout</strong>
-            <p>Clique em “Ver oferta e condições” para abrir diretamente a página da oferta na Logzz.</p>
+            <strong>Escolha seu kit</strong>
+            <p>Selecione 1, 2, 4 ou 6 frascos (500 ml cada) e toque para abrir o checkout oficial da Logzz.</p>
           </div>
           <div class="step-item">
             <span class="step-num">02</span>
@@ -610,21 +757,21 @@
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Qual é o tamanho da embalagem?</span>
+              <span>Qual kit compensa mais?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              <p>Cada unidade corresponde a um frasco de <strong>500 ml</strong> da Resina Extreme (Resina Auto Brilho Finalizador).</p>
+              <p>No <strong>Kit 4 Frascos (Compre 3 e leve 4)</strong> por <strong>R$ 149,99*</strong> cada frasco de 500 ml sai por <strong>R$ 37,50</strong>. Já no <strong>Super Pack com 6 frascos</strong> por <strong>R$ 210,00*</strong> cai para <strong>R$ 35,00/frasco</strong>.</p>
             </div>
           </div>
 
           <div class="faq-item">
             <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>O preço de R$ 99,99 é definitivo?</span>
+              <span>Os preços exibidos são definitivos?</span>
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              <p>O valor de <strong>R$ 99,99</strong> é uma referência para a oferta de 1 unidade (500 ml). Confirme sempre o preço vigente, eventual frete e as condições exibidas no checkout oficial da Logzz antes de concluir.</p>
+              <p>Os valores (de <strong>R$ 99,00</strong> em 1 unid. até <strong>R$ 210,00</strong> no kit de 6 unid.) são referências das ofertas listadas. Confirme sempre o preço vigente, eventual frete e as condições exibidas no checkout oficial da Logzz antes de concluir.</p>
             </div>
           </div>
 
@@ -663,10 +810,12 @@
         <div class="final-cta-box">
           <div>
             <strong>Pronto para consultar a oferta e o seu CEP?</strong>
-            <p>Acesse diretamente o checkout da Logzz para verificar preço atualizado, frete e disponibilidade de pagamento na entrega.</p>
+            <p id="finalCtaDesc">Kit selecionado: Compre 3 e leve 4 (2 L) — R$ 149,99*. Confira valor atualizado, frete e cobertura na Logzz.</p>
           </div>
-          <a href="https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida"
+          <a id="finalCta"
+             href="https://entrega.logzz.com.br/pay/meml2wwxl/4-unidades-por-149"
              class="btn btn-accent btn-lg"
+             data-kit-link="true"
              target="_blank"
              rel="noopener noreferrer">
             Ir para o checkout na Logzz
@@ -692,7 +841,7 @@
 
       <div class="footer-legal">
         <p>
-          <strong>Divulgação de afiliado:</strong> Este conteúdo contém link de afiliado. Se você comprar por ele, posso receber uma comissão. Checkout processado externamente pela Logzz.
+          <strong>Divulgação de afiliado:</strong> Este conteúdo contém links de afiliado. Se você comprar por eles, posso receber uma comissão. Checkout processado externamente pela Logzz.
         </p>
         <p>
           Esta página tem caráter estritamente informativo e não representa o site oficial do fabricante nem da plataforma Logzz. Não coletamos dados pessoais ou bancários nesta página. Preço vigente, disponibilidade por CEP, entrega, garantia e suporte pós-venda são confirmados e gerenciados pelo vendedor e pela plataforma de checkout Logzz.
@@ -707,11 +856,13 @@
   <!-- Barra fixa mobile -->
   <div class="mobile-bar">
     <div class="mobile-price">
-      <strong>R$ 99,99*</strong>
-      <span>Consulte CEP na Logzz</span>
+      <strong id="mobileBarPrice">R$ 149,99*</strong>
+      <span id="mobileBarSub">Leve 4 • Consulte CEP na Logzz</span>
     </div>
-    <a href="https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida"
+    <a id="mobileBarCta"
+       href="https://entrega.logzz.com.br/pay/meml2wwxl/4-unidades-por-149"
        class="btn btn-accent btn-sm"
+       data-kit-link="true"
        target="_blank"
        rel="noopener noreferrer">
       Ver oferta

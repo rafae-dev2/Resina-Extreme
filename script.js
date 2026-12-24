@@ -1,11 +1,72 @@
 (function () {
   'use strict';
 
+  var KITS = {
+    '6': {
+      id: '6',
+      name: 'Resina Extreme — Super Pack 6 Frascos (3 L)',
+      badge: '6 unidades • 3 L',
+      title: 'Super Pack 6 Frascos • 3 L',
+      shortLabel: 'Leve 6',
+      whole: '210',
+      cents: ',00*',
+      priceText: 'R$ 210,00*',
+      unitHtml: 'Sai por <strong>R$ 35,00</strong> cada frasco de 500 ml (entrega garantida)',
+      buySub: 'R$ 210,00* (R$ 35,00 por frasco • entrega garantida)',
+      value: 210.00,
+      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/6-resinas-por-210'
+    },
+    '4': {
+      id: '4',
+      name: 'Resina Extreme — Kit 4 Frascos (2 L)',
+      badge: '4 unidades • 2 L',
+      title: 'Compre 3 e leve 4 • 2 L',
+      shortLabel: 'Leve 4',
+      whole: '149',
+      cents: ',99*',
+      priceText: 'R$ 149,99*',
+      unitHtml: 'Sai por <strong>R$ 37,50</strong> cada frasco de 500 ml',
+      buySub: 'R$ 149,99* (R$ 37,50 por frasco)',
+      value: 149.99,
+      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/4-unidades-por-149'
+    },
+    '2': {
+      id: '2',
+      name: 'Resina Extreme — Kit 2 Frascos (1 L)',
+      badge: '2 unidades • 1 L',
+      title: 'Compre 1 e leve 2 • 1 L',
+      shortLabel: 'Leve 2',
+      whole: '124',
+      cents: ',99*',
+      priceText: 'R$ 124,99*',
+      unitHtml: 'Sai por <strong>R$ 62,50</strong> cada frasco de 500 ml',
+      buySub: 'R$ 124,99* (R$ 62,50 por frasco)',
+      value: 124.99,
+      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/2-por-12499'
+    },
+    '1': {
+      id: '1',
+      name: 'Resina Extreme — 1 Frasco (500 ml)',
+      badge: '1 unidade • 500 ml',
+      title: '1 unidade • Frasco de 500 ml',
+      shortLabel: '1 unid.',
+      whole: '99',
+      cents: ',00*',
+      priceText: 'R$ 99,00*',
+      unitHtml: 'Valor integral para testar 1 unidade de 500 ml',
+      buySub: 'R$ 99,00* (1 frasco de 500 ml)',
+      value: 99.00,
+      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/kugww-1-por-99'
+    }
+  };
+
+  var selectedKit = KITS['4'];
+
   var PIXEL_CONFIG = {
     contentName: 'Resina Extreme 500ml',
     contentCategory: 'Automotivo',
     checkoutPlatform: 'logzz',
-    value: 99.99,
+    value: selectedKit.value,
     currency: 'BRL'
   };
 
@@ -271,20 +332,80 @@
     });
   });
 
+  // Interactive Kit Selector (syncs PDP, Buy Box, Video Theater, Final CTA & Mobile Bar)
+  var kitButtons = Array.prototype.slice.call(document.querySelectorAll('.kit-opt'));
+
+  function applyKit(kitId) {
+    var kit = KITS[kitId];
+    if (!kit) return;
+    selectedKit = kit;
+    PIXEL_CONFIG.value = kit.value;
+
+    kitButtons.forEach(function (btn) {
+      var active = btn.getAttribute('data-kit') === kitId;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    var badge = document.getElementById('pdpUnitBadge');
+    var pWhole = document.getElementById('pdpPriceWhole');
+    var pCents = document.getElementById('pdpPriceCents');
+    var pUnit = document.getElementById('pdpUnitPrice');
+    var buyTitle = document.getElementById('buyBoxTitle');
+    var buySub = document.getElementById('buyBoxSub');
+    var thLabel = document.getElementById('theaterKitLabel');
+    var thPrice = document.getElementById('theaterKitPrice');
+    var fDesc = document.getElementById('finalCtaDesc');
+    var mPrice = document.getElementById('mobileBarPrice');
+    var mSub = document.getElementById('mobileBarSub');
+
+    if (badge) badge.textContent = kit.badge;
+    if (pWhole) pWhole.textContent = kit.whole;
+    if (pCents) pCents.textContent = kit.cents;
+    if (pUnit) pUnit.innerHTML = kit.unitHtml;
+    if (buyTitle) buyTitle.textContent = kit.title;
+    if (buySub) buySub.textContent = kit.buySub;
+    if (thLabel) thLabel.textContent = kit.title;
+    if (thPrice) thPrice.textContent = kit.priceText;
+    if (fDesc) fDesc.textContent = 'Kit selecionado: ' + kit.title + ' — ' + kit.priceText + '. Confira valor atualizado, frete e cobertura na Logzz.';
+    if (mPrice) mPrice.textContent = kit.priceText;
+    if (mSub) mSub.textContent = kit.shortLabel + ' • Consulte CEP na Logzz';
+
+    document.querySelectorAll('a[data-kit-link="true"]').forEach(function (a) {
+      a.href = kit.url;
+    });
+  }
+
+  kitButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      applyKit(btn.getAttribute('data-kit'));
+    });
+  });
+
   // Standard ViewContent event
   trackMeta('track', 'ViewContent', buildPayload());
 
   // Checkout click tracking (Standard InitiateCheckout + Custom CliqueCheckout)
   document.querySelectorAll('a[href*="entrega.logzz.com.br"]').forEach(function (link) {
     link.addEventListener('click', function () {
-      trackMeta('track', 'InitiateCheckout', buildPayload());
+      var explicitKitId = link.getAttribute('data-kit-id');
+      var kit = (explicitKitId && KITS[explicitKitId]) ? KITS[explicitKitId] : selectedKit;
+      var payload = {
+        content_name: kit.name,
+        content_category: PIXEL_CONFIG.contentCategory,
+        content_type: 'product',
+        value: kit.value,
+        currency: PIXEL_CONFIG.currency
+      };
+      trackMeta('track', 'InitiateCheckout', payload);
       trackMeta('trackCustom', 'CliqueCheckout', {
-        produto: PIXEL_CONFIG.contentName,
+        produto: kit.name,
+        kit_qtd: kit.id,
         plataforma_checkout: PIXEL_CONFIG.checkoutPlatform,
         texto_botao: (link.textContent || '').replace(/\s+/g, ' ').trim(),
         secao: getSectionName(link),
         url_destino: link.href,
-        value: PIXEL_CONFIG.value,
+        value: kit.value,
         currency: PIXEL_CONFIG.currency
       });
     });

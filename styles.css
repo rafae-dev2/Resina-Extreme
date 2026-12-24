@@ -1485,3 +1485,310 @@ code {
     padding-bottom: 5.5rem;
   }
 }
+
+/* Interactive Kit Selector (PDP Info) */
+.pdp-unit-price {
+  margin: 0.25rem 0 0.45rem;
+  font-size: 0.92rem;
+  color: var(--green);
+}
+
+.pdp-unit-price strong {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.stock-sub {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.kit-selector {
+  margin: 1.15rem 0 1.35rem;
+}
+
+.kit-selector-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.kit-selector-head strong {
+  font-size: 0.92rem;
+  color: var(--text-strong);
+}
+
+.kit-selector-head span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.kit-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.kit-opt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+  padding: 0.82rem 0.85rem;
+  background: var(--surface-alt);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-body);
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.kit-opt:hover {
+  border-color: var(--text-strong);
+}
+
+.kit-opt.is-active {
+  background: #fff5f5;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(200, 30, 30, 0.12);
+}
+
+.kit-opt-badge {
+  position: absolute;
+  top: -9px;
+  right: 8px;
+  padding: 0.14rem 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.kit-opt-badge-dark {
+  background: var(--obsidian);
+  color: var(--amber);
+}
+
+.kit-opt strong {
+  font-size: 0.9rem;
+  color: var(--text-strong);
+}
+
+.kit-opt-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.kit-opt small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+/* Dedicated 4-Kit Comparison Section */
+.kits-section {
+  margin-bottom: 1.5rem;
+}
+
+.kits-head {
+  margin-bottom: 1.25rem;
+}
+
+.kits-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.kit-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.2rem 1.2rem;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.kit-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(17, 19, 24, 0.08);
+}
+
+.kit-card-featured {
+  border-color: var(--accent);
+  box-shadow: 0 10px 30px rgba(200, 30, 30, 0.10);
+}
+
+.kit-card-dark {
+  background: var(--obsidian);
+  border-color: #272d3a;
+  color: #f4f4f5;
+}
+
+.kit-card-dark .kit-card-title,
+.kit-card-dark .kit-card-price strong,
+.kit-card-dark .kit-card-price .currency,
+.kit-card-dark .kit-card-price .cents {
+  color: #ffffff;
+}
+
+.kit-card-dark .kit-eyebrow {
+  color: var(--amber);
+}
+
+.kit-card-dark .kit-card-unit,
+.kit-card-dark .kit-card-list li {
+  color: #d4d4d8;
+}
+
+.kit-card-dark .kit-card-unit strong {
+  color: var(--amber);
+}
+
+.kit-ribbon {
+  position: absolute;
+  top: -11px;
+  left: 1rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.kit-ribbon-amber {
+  background: var(--amber);
+  color: var(--obsidian);
+}
+
+.kit-eyebrow {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kit-card-title {
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 0.55rem;
+}
+
+.kit-card-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1rem;
+  color: var(--text-strong);
+}
+
+.kit-card-price .currency {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.kit-card-price strong {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.kit-card-price .cents {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.kit-card-unit {
+  margin: 0.35rem 0 0.9rem;
+  font-size: 0.84rem;
+  color: var(--green);
+}
+
+.kit-card-list {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.kit-card-list li {
+  position: relative;
+  padding-left: 1.2rem;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+
+.kit-card-list li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.kit-card-dark .kit-card-list li::before {
+  color: var(--amber);
+}
+
+.btn-amber {
+  background-color: var(--amber);
+  color: var(--obsidian);
+}
+
+.btn-amber:hover {
+  background-color: #eab308;
+}
+
+.btn-outline-dark {
+  background: var(--obsidian);
+  color: #ffffff;
+}
+
+.btn-outline-dark:hover {
+  background: #1f2937;
+}
+
+@media (max-width: 1024px) {
+  .kits-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .kits-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .kit-selector-grid {
+    gap: 0.55rem;
+  }
+
+  .kit-opt {
+    padding: 0.72rem 0.7rem;
+  }
+}
