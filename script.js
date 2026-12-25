@@ -59,9 +59,58 @@
     currency: 'BRL'
   };
 
-  function trackMeta(method, eventName, params) {
+  var TRACKING_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'src', 'sck'];
+
+  function collectTrackingParams() {
+    var collected = {};
+    try {
+      var saved = window.sessionStorage.getItem('re_utms');
+      if (saved) collected = JSON.parse(saved) || {};
+    } catch (_) {}
+
+    try {
+      var sp = new URLSearchParams(window.location.search);
+      TRACKING_KEYS.forEach(function (k) {
+        var val = sp.get(k);
+        if (val) collected[k] = val;
+      });
+      if (!collected.src && collected.utm_content) {
+        collected.src = collected.utm_content;
+      }
+      if (Object.keys(collected).length) {
+        window.sessionStorage.setItem('re_utms', JSON.stringify(collected));
+      }
+    } catch (_) {}
+    return collected;
+  }
+
+  var TRACKING_PARAMS = collectTrackingParams();
+
+  function appendTracking(baseUrl) {
+    var keys = Object.keys(TRACKING_PARAMS);
+    if (!keys.length) return baseUrl;
+    try {
+      var u = new URL(baseUrl);
+      keys.forEach(function (k) {
+        if (TRACKING_PARAMS[k]) u.searchParams.set(k, TRACKING_PARAMS[k]);
+      });
+      return u.toString();
+    } catch (_) {
+      return baseUrl;
+    }
+  }
+
+  function makeEventId(prefix) {
+    return (prefix || 're') + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10);
+  }
+
+  function trackMeta(method, eventName, params, eventId) {
     if (typeof window.fbq === 'function') {
-      window.fbq(method, eventName, params || {});
+      if (eventId) {
+        window.fbq(method, eventName, params || {}, { eventID: eventId });
+      } else {
+        window.fbq(method, eventName, params || {});
+      }
     }
   }
 
@@ -218,7 +267,10 @@
   var chaptersPanel = document.getElementById('chaptersPanel');
   var altVideoNote = document.getElementById('altVideoNote');
   var chapterRows = Array.prototype.slice.call(document.querySelectorAll('.chapter-row'));
-  var usingChapters = true;
+  var activeInitialTab = document.querySelector('.video-tab.is-active');
+  var usingChapters = activeInitialTab ? activeInitialTab.getAttribute('data-chapters') === 'true' : false;
+  if (chaptersPanel) chaptersPanel.hidden = !usingChapters;
+  if (altVideoNote) altVideoNote.hidden = usingChapters;
 
   videoTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
@@ -367,7 +419,7 @@
     if (fCta) fCta.textContent = kit.ctaText;
 
     document.querySelectorAll('a[data-kit-link="true"]').forEach(function (a) {
-      a.href = kit.url;
+      a.href = appendTracking(kit.url);
     });
   }
 
@@ -377,14 +429,21 @@
     });
   });
 
+  // Decorate all Logzz checkout links on initial page load with captured UTMs + fbclid
+  document.querySelectorAll('a[href*="entrega.logzz.com.br"]').forEach(function (link) {
+    link.href = appendTracking(link.href);
+  });
+
   // Standard ViewContent event
-  trackMeta('track', 'ViewContent', buildPayload());
+  trackMeta('track', 'ViewContent', buildPayload(), makeEventId('vc'));
 
   // Checkout click tracking (Standard InitiateCheckout + Custom CliqueCheckout)
   document.querySelectorAll('a[href*="entrega.logzz.com.br"]').forEach(function (link) {
     link.addEventListener('click', function () {
+      link.href = appendTracking(link.href);
       var explicitKitId = link.getAttribute('data-kit-id');
       var kit = (explicitKitId && KITS[explicitKitId]) ? KITS[explicitKitId] : selectedKit;
+      var icEventId = makeEventId('ic');
       var payload = {
         content_name: kit.name,
         content_category: PIXEL_CONFIG.contentCategory,
@@ -392,7 +451,7 @@
         value: kit.value,
         currency: PIXEL_CONFIG.currency
       };
-      trackMeta('track', 'InitiateCheckout', payload);
+      trackMeta('track', 'InitiateCheckout', payload, icEventId);
       trackMeta('trackCustom', 'CliqueCheckout', {
         produto: kit.name,
         kit_qtd: kit.id,
@@ -400,9 +459,11 @@
         texto_botao: (link.textContent || '').replace(/\s+/g, ' ').trim(),
         secao: getSectionName(link),
         url_destino: link.href,
+        utm_content: TRACKING_PARAMS.utm_content || '',
+        utm_campaign: TRACKING_PARAMS.utm_campaign || '',
         value: kit.value,
         currency: PIXEL_CONFIG.currency
-      });
+      }, icEventId);
     });
   });
 
