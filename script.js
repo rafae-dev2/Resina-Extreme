@@ -2,47 +2,35 @@
   'use strict';
 
   var KITS = {
-    '6': {
-      id: '6',
-      name: 'Resina Extreme — Super Pack 6 Frascos (3 L)',
-      badge: '6 unidades • 3 L',
-      title: 'Super Pack 6 Frascos • 3 L',
-      shortLabel: 'Leve 6',
-      whole: '210',
-      cents: ',00*',
-      priceText: 'R$ 210,00*',
-      unitHtml: 'Sai por <strong>R$ 35,00</strong> cada frasco de 500 ml (entrega garantida)',
-      buySub: 'R$ 210,00* (R$ 35,00 por frasco • entrega garantida)',
-      value: 210.00,
-      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/6-resinas-por-210'
-    },
-    '4': {
-      id: '4',
-      name: 'Resina Extreme — Kit 4 Frascos (2 L)',
-      badge: '4 unidades • 2 L',
-      title: 'Compre 3 e leve 4 • 2 L',
-      shortLabel: 'Leve 4',
-      whole: '149',
-      cents: ',99*',
-      priceText: 'R$ 149,99*',
-      unitHtml: 'Sai por <strong>R$ 37,50</strong> cada frasco de 500 ml',
-      buySub: 'R$ 149,99* (R$ 37,50 por frasco)',
-      value: 149.99,
-      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/4-unidades-por-149'
-    },
     '2': {
       id: '2',
       name: 'Resina Extreme — Kit 2 Frascos (1 L)',
       badge: '2 unidades • 1 L',
       title: 'Compre 1 e leve 2 • 1 L',
       shortLabel: 'Leve 2',
-      whole: '124',
-      cents: ',99*',
-      priceText: 'R$ 124,99*',
-      unitHtml: 'Sai por <strong>R$ 62,50</strong> cada frasco de 500 ml',
-      buySub: 'R$ 124,99* (R$ 62,50 por frasco)',
-      value: 124.99,
-      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/2-por-12499'
+      whole: '109',
+      cents: ',99',
+      priceText: 'R$ 109,99',
+      unitHtml: 'Sai por <strong>R$ 55,00</strong> cada frasco — por apenas R$ 10 a mais que 1 unidade',
+      buySub: 'R$ 109,99 (R$ 55,00 por frasco • entrega garantida)',
+      ctaText: 'Consultar meu CEP — 2 por R$ 109,99',
+      value: 109.99,
+      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999'
+    },
+    '3': {
+      id: '3',
+      name: 'Resina Extreme — Kit 3 Frascos (1,5 L)',
+      badge: '3 unidades • 1,5 L',
+      title: 'Compre 2 e leve 3 • 1,5 L',
+      shortLabel: 'Leve 3',
+      whole: '129',
+      cents: ',99',
+      priceText: 'R$ 129,99',
+      unitHtml: 'Sai por <strong>R$ 43,33</strong> cada frasco de 500 ml (entrega garantida)',
+      buySub: 'R$ 129,99 (R$ 43,33 por frasco • entrega garantida)',
+      ctaText: 'Consultar meu CEP — 3 por R$ 129,99',
+      value: 129.99,
+      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/3-resinas'
     },
     '1': {
       id: '1',
@@ -51,16 +39,17 @@
       title: '1 unidade • Frasco de 500 ml',
       shortLabel: '1 unid.',
       whole: '99',
-      cents: ',00*',
-      priceText: 'R$ 99,00*',
-      unitHtml: 'Valor integral para testar 1 unidade de 500 ml',
-      buySub: 'R$ 99,00* (1 frasco de 500 ml)',
-      value: 99.00,
-      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/kugww-1-por-99'
+      cents: ',99',
+      priceText: 'R$ 99,99',
+      unitHtml: 'Opção de entrada para testar 1 unidade de 500 ml (entrega garantida)',
+      buySub: 'R$ 99,99 (1 frasco de 500 ml • entrega garantida)',
+      ctaText: 'Consultar meu CEP — 1 por R$ 99,99',
+      value: 99.99,
+      url: 'https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida'
     }
   };
 
-  var selectedKit = KITS['4'];
+  var selectedKit = KITS['2'];
 
   var PIXEL_CONFIG = {
     contentName: 'Resina Extreme 500ml',
@@ -358,6 +347,9 @@
     var fDesc = document.getElementById('finalCtaDesc');
     var mPrice = document.getElementById('mobileBarPrice');
     var mSub = document.getElementById('mobileBarSub');
+    var buyCta = document.getElementById('buyBoxCta');
+    var thCta = document.getElementById('theaterCta');
+    var fCta = document.getElementById('finalCta');
 
     if (badge) badge.textContent = kit.badge;
     if (pWhole) pWhole.textContent = kit.whole;
@@ -367,9 +359,12 @@
     if (buySub) buySub.textContent = kit.buySub;
     if (thLabel) thLabel.textContent = kit.title;
     if (thPrice) thPrice.textContent = kit.priceText;
-    if (fDesc) fDesc.textContent = 'Kit selecionado: ' + kit.title + ' — ' + kit.priceText + '. Confira valor atualizado, frete e cobertura na Logzz.';
+    if (fDesc) fDesc.textContent = 'Kit selecionado: ' + kit.title + ' — ' + kit.priceText + ' com entrega garantida. Consulte seu CEP e pague somente na entrega.';
     if (mPrice) mPrice.textContent = kit.priceText;
-    if (mSub) mSub.textContent = kit.shortLabel + ' • Consulte CEP na Logzz';
+    if (mSub) mSub.textContent = kit.shortLabel + ' • Pague só na entrega';
+    if (buyCta) buyCta.textContent = kit.ctaText;
+    if (thCta) thCta.textContent = kit.ctaText;
+    if (fCta) fCta.textContent = kit.ctaText;
 
     document.querySelectorAll('a[data-kit-link="true"]').forEach(function (a) {
       a.href = kit.url;
