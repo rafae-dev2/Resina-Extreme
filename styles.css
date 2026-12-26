@@ -1826,3 +1826,14 @@ code {
 .cep-check-result.is-no { background: rgba(250,204,21,0.12); border: 1px solid rgba(250,204,21,0.6); color: #fff4c2; }
 .cep-check-result.is-warn, .cep-check-result.is-loading { background: rgba(255,255,255,0.08); color: #e6ebf2; }
 .cep-check-result strong { color: #fff; }
+
+/* Tema claro: aviso e checador */
+.checkout-note { color: #3f4652 !important; }
+.checkout-note strong { color: #111318 !important; }
+.cep-check-label { color: #111318 !important; }
+.cep-check-input { border: 1px solid #c8ccd3 !important; background: #fff !important; color: #111318 !important; }
+.cep-check-input::placeholder { color: #8a909a !important; }
+.cep-check-result.is-ok { background: #e7f8ee !important; border: 1px solid #22a35a !important; color: #14532d !important; }
+.cep-check-result.is-no { background: #fff7dc !important; border: 1px solid #d4a017 !important; color: #5a4300 !important; }
+.cep-check-result.is-warn, .cep-check-result.is-loading { background: #f2f3f5 !important; color: #3f4652 !important; }
+.cep-check-result strong { color: #111318 !important; }
