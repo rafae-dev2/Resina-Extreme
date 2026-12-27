@@ -1,535 +1,700 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Resina Extreme 500 ml — Brilho Espelhado e Pagamento na Entrega</title>
-  <meta name="description" content="Resina Extreme 500 ml para aplicar em casa, sem politriz. 2 frascos por R$ 109,99 com entrega garantida e pagamento somente na entrega via Logzz." />
-  <meta name="robots" content="index, follow" />
-  <link rel="icon" type="image/jpeg" href="assets/logo-resina.jpg" />
-  <link rel="preload" as="image" href="assets/hero-mulher-carro-opt.webp" type="image/webp" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-  <!-- Meta Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '2052696922066115');
-  fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=2052696922066115&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Resina Extreme — brilho espelhado e efeito hidrorrepelente. 2 frascos por R$ 109,99, pague só na entrega." />
+<link rel="icon" type="image/jpeg" href="assets/logo-resina.jpg" />
+<link rel="preload" as="image" href="assets/p-hero.webp" type="image/webp" />
+<title>Resina Extreme — 2 frascos por R$ 109,99 | Pague só na entrega</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=swap" rel="stylesheet" />
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','2052696922066115');
+fbq('track','PageView');
+fbq('track','ViewContent',{content_name:'Resina Extreme 2 frascos',content_ids:['resina-extreme-2'],content_type:'product',value:109.99,currency:'BRL'});
+</script>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2052696922066115&ev=PageView&noscript=1" /></noscript>
+<!-- End Meta Pixel -->
+
+<style>
+  :root{
+    --bg:#030303; --panel:#0c0c0e; --panel2:#121013;
+    --red:#e10600; --red2:#ff2a1f; --red-dark:#7d0000;
+    --line:rgba(255,45,35,.5); --line-soft:rgba(255,255,255,.12);
+    --text:#fff; --muted:#c9c9cd; --dim:#9a9aa0;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:#000;color:var(--text);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    overflow-x:clip;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  .page{
+    max-width:480px;margin:0 auto;background:var(--bg);
+    box-shadow:0 0 0 1px rgba(255,255,255,.06),0 0 60px rgba(225,6,0,.12);
+    overflow:hidden;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 16px 10px;
+  }
+  .logo{display:flex;align-items:center;gap:8px;line-height:.92}
+  .logo .x{
+    font-size:32px;font-weight:900;font-style:italic;color:var(--red2);
+    text-shadow:0 0 14px rgba(255,30,20,.55);transform:skewX(-8deg);
+  }
+  .logo .name{font-size:18px;font-weight:900;font-style:italic;letter-spacing:.4px}
+  .logo .name small{display:block;font-size:10.5px;letter-spacing:5px;color:var(--red2)}
+  .badge-pay{
+    display:flex;align-items:center;gap:7px;flex:none;
+    border:1px solid var(--line);border-radius:10px;padding:6px 10px;
+    background:linear-gradient(180deg,rgba(225,6,0,.22),rgba(225,6,0,.06));
+    font-size:12px;font-weight:700;line-height:1.15;text-align:left;
+  }
+  .badge-pay svg{width:20px;height:20px;flex:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;margin:0 8px;border-radius:14px;overflow:hidden;background:#0c0c0e}
+  .hero img{width:100%;aspect-ratio:835/430;object-fit:cover;object-position:center top}
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:24%;
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.7));
+    border-bottom:3px solid var(--red);
+    pointer-events:none;
+  }
+  h1{
+    margin:14px 14px 0;text-align:center;
+    font-size:clamp(28px,8vw,39px);line-height:1.05;font-weight:900;letter-spacing:-.3px;
+  }
+  h1 .red{color:var(--red2);text-shadow:0 0 22px rgba(255,30,20,.45)}
+  .subtitle{
+    display:flex;align-items:center;gap:12px;margin:10px 18px 0;
+    color:var(--muted);font-size:14.5px;font-weight:600;text-align:center;white-space:nowrap;
+  }
+  .subtitle::before,.subtitle::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--red))}
+  .subtitle::after{background:linear-gradient(90deg,var(--red),transparent)}
+
+  /* ---------- offer card + CTA ---------- */
+  .offer{
+    position:relative;margin:14px 16px 0;border:1px solid var(--line);border-radius:var(--radius);
+    background:
+      radial-gradient(120% 160% at 15% 110%,rgba(225,6,0,.35),transparent 55%),
+      linear-gradient(180deg,#171114,#0a0a0c);
+    padding:16px 15px 14px;overflow:hidden;
+    box-shadow:0 0 24px rgba(225,6,0,.18) inset,0 10px 30px rgba(0,0,0,.5);
+  }
+  .ribbon{
+    position:absolute;top:14px;left:-34px;transform:rotate(-38deg);
+    background:linear-gradient(90deg,var(--red-dark),var(--red2));
+    padding:4px 40px;font-size:10.5px;font-weight:900;letter-spacing:1.1px;
+  }
+  .offer-grid{display:flex;align-items:center;gap:14px}
+  .offer-grid picture,.offer-grid img{width:38%;max-width:148px;border-radius:10px;flex-shrink:0}
+  .offer-grid picture img{width:100%;max-width:none}
+  .offer .kicker{font-size:17.5px;font-weight:700}
+  .price{font-size:clamp(38px,10.5vw,52px);font-weight:900;line-height:1.02;letter-spacing:-1px;white-space:nowrap}
+  .price .rs{font-size:.52em;font-weight:800;letter-spacing:0}
+  .per{
+    display:inline-block;margin-top:5px;border:1px solid var(--line);border-radius:999px;
+    padding:3px 11px;font-size:13px;font-weight:700;color:#ffd9d6;background:rgba(225,6,0,.12);
+  }
+  .cta{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    min-height:56px;margin-top:14px;padding:11px 14px;border-radius:14px;
+    background:linear-gradient(180deg,#ff2418,#c40000 55%,#8f0000);
+    border:1px solid rgba(255,120,110,.65);
+    box-shadow:0 8px 26px rgba(225,6,0,.4),0 1px 0 rgba(255,255,255,.35) inset;
+    font-size:clamp(16px,4.5vw,18.5px);font-weight:900;line-height:1.18;text-align:center;
+  }
+  .cta:active{transform:translateY(1px)}
+  .cta .cart{
+    flex:none;width:36px;height:36px;border:2px solid rgba(255,255,255,.9);border-radius:50%;
+    display:grid;place-items:center;
+  }
+  .cta .cart svg{width:19px;height:19px}
+  .cta .chev{flex:none;font-size:25px;font-weight:800;opacity:.95}
+  .microcopy{margin:9px 0 0;text-align:center;color:var(--muted);font-size:13.5px;font-weight:600}
+  .microcopy .check{color:#2ee66b;font-weight:900;margin-right:5px}
+
+  .benefits{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+    margin:16px 16px 0;padding:14px 6px 4px;border-top:1px solid var(--line-soft);
+  }
+  .benefit{text-align:center;font-size:12.5px;font-weight:700;line-height:1.25;color:#f2f2f4}
+  .benefit .ic{
+    width:44px;height:44px;margin:0 auto 7px;border:1.5px solid var(--line);border-radius:50%;
+    display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,rgba(225,6,0,.35),rgba(0,0,0,.2));
+  }
+  .benefit svg{width:22px;height:22px}
+
+  /* ---------- sections ---------- */
+  section{margin-top:34px}
+  h2{
+    margin:0 16px;text-align:center;font-size:26px;font-weight:900;letter-spacing:-.2px;
+  }
+  h2::after{
+    content:"";display:block;width:180px;height:2px;margin:10px auto 0;
+    background:linear-gradient(90deg,transparent,var(--red2),transparent);
+  }
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:22px 10px 0}
+  .step{text-align:center;font-size:12px;font-weight:700;line-height:1.3;color:#f2f2f4;padding:0 2px}
+  .step .ic{
+    position:relative;width:56px;height:56px;margin:0 auto 9px;border:1.5px solid var(--line);
+    border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 30%,rgba(225,6,0,.4),rgba(10,10,12,.6) 70%);
+  }
+  .step svg{width:26px;height:26px}
+  .step .num{
+    position:absolute;right:-3px;bottom:-3px;width:21px;height:21px;border-radius:50%;
+    background:var(--red);border:2px solid #0a0a0c;display:grid;place-items:center;
+    font-size:11.5px;font-weight:900;
+  }
+  .step .num.tl{right:auto;bottom:auto;left:-6px;top:-4px}
+
+  /* ---------- vertical 9:16 video player ---------- */
+  .player-slot{
+    margin:20px auto 0;
+    width:min(320px,calc(100% - 32px));
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    background:#121013;
+    box-shadow:0 12px 34px rgba(225,6,0,.18);
+    scroll-margin-top:20px;
+    scroll-margin-bottom:96px;
+  }
+  .player{
+    position:relative;display:block;width:100%;padding:0;border:0;
+    cursor:pointer;background:#121013;font:inherit;color:inherit;text-align:left;
+  }
+  .player picture,.player img{
+    display:block;width:100%;aspect-ratio:9/16;object-fit:cover;object-position:center top;
+  }
+  .player-slot video{
+    display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#121013;
+  }
+  .play{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:82px;height:82px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 50% 35%,#ff3b2d,#b30000 75%);
+    border:2px solid rgba(255,255,255,.9);
+    box-shadow:0 0 0 8px rgba(225,6,0,.22),0 10px 30px rgba(0,0,0,.55);
+    transition:transform .16s ease;
+  }
+  .player:hover .play{transform:translate(-50%,-50%) scale(1.05)}
+  .play svg{width:28px;height:28px;margin-left:4px}
+  .demo-tag{
+    position:absolute;left:12px;bottom:14px;display:inline-flex;align-items:center;gap:6px;
+    background:rgba(0,0,0,.78);border:1px solid rgba(255,255,255,.25);border-radius:999px;
+    padding:5px 11px;font-size:12.5px;font-weight:700;
+  }
+  .video-note{
+    margin:10px 16px 0;text-align:center;color:var(--dim);font-size:12px;line-height:1.4;
+  }
+  .video-cta{margin:14px 16px 0}
+  .video-cta .cta{margin-top:0;min-height:54px;font-size:clamp(15.5px,4.4vw,17.5px)}
+
+  /* ---------- kits ---------- */
+  .kits{display:grid;gap:14px;margin:22px 16px 0}
+  .kit{
+    position:relative;display:block;border:1px solid var(--line-soft);border-radius:var(--radius);
+    background:linear-gradient(180deg,#141114,#0a0a0c);padding:16px;overflow:hidden;
+  }
+  .kit.featured{
+    border-color:var(--line);
+    background:
+      radial-gradient(110% 170% at 8% 115%,rgba(225,6,0,.45),transparent 55%),
+      linear-gradient(180deg,#1a1114,#0a0a0c);
+    box-shadow:0 0 22px rgba(225,6,0,.2);
+  }
+  .kit.featured,.kit.tagged{padding-top:36px}
+  .kit .tag{
+    position:absolute;top:0;right:0;padding:6px 14px 6px 18px;
+    background:linear-gradient(90deg,var(--red-dark),var(--red2));
+    border-radius:0 0 0 14px;font-size:12px;font-weight:900;letter-spacing:.2px;
+  }
+  .kit .tag.orange{background:linear-gradient(90deg,#8f2b00,#e85d04)}
+  .kit-grid{display:flex;align-items:center;gap:16px}
+  .kit-grid picture,.kit-grid img{width:34%;max-width:146px;border-radius:10px;flex-shrink:0}
+  .kit-grid picture img{width:100%;max-width:none}
+  .kit h3{margin:0;font-size:21px;font-weight:800}
+  .kit .price{font-size:clamp(32px,9vw,42px)}
+  .kit .cta{margin-top:14px;min-height:50px;font-size:16px;border-radius:11px}
+  .kit .cta .chev{font-size:21px}
+
+  /* ---------- apply / warnings / faq ---------- */
+  .apply-img{margin:20px 16px 0;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:#0c0c0e}
+  .apply-img img{width:100%;aspect-ratio:800/174;object-fit:cover}
+  .alerts{display:grid;gap:12px;margin:20px 16px 0}
+  .alert{
+    display:flex;gap:14px;align-items:flex-start;border-radius:14px;padding:15px 16px;
+    border:1px solid rgba(255,150,40,.55);background:linear-gradient(180deg,rgba(120,55,0,.22),rgba(20,12,4,.5));
+  }
+  .alert.shield{border-color:var(--line-soft);background:linear-gradient(180deg,#141114,#0a0a0c)}
+  .alert svg{width:32px;height:32px;flex:none;margin-top:2px}
+  .alert strong{display:block;font-size:15.5px;line-height:1.35}
+  .alert p{margin:3px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45;font-weight:500}
+
+  .faq{margin:20px 16px 0;border:1px solid var(--line-soft);border-radius:14px;overflow:hidden}
+  .faq details{border-bottom:1px solid var(--line-soft);background:#0b0b0d}
+  .faq details:last-child{border-bottom:0}
+  .faq summary{
+    list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:15px 16px;font-size:15px;font-weight:700;min-height:52px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{
+    flex:none;width:26px;height:26px;border:1.5px solid var(--line);border-radius:50%;
+    display:grid;place-items:center;font-size:17px;font-weight:800;color:#ffb3ad;transition:transform .2s;
+  }
+  .faq details[open] summary .plus{transform:rotate(45deg)}
+  .faq .answer{margin:0;padding:0 16px 16px;color:var(--muted);font-size:14px;line-height:1.55;font-weight:500}
+
+  /* ---------- final + footer ---------- */
+  .final{
+    margin-top:38px;padding:30px 16px 8px;text-align:center;
+    background:
+      radial-gradient(120% 130% at 50% 115%,rgba(225,6,0,.4),transparent 60%),
+      linear-gradient(180deg,transparent,#0d0505);
+    border-top:1px solid rgba(255,45,35,.3);
+  }
+  .final .small{color:var(--muted);font-size:15px;font-weight:600}
+  .final h2{margin:8px 0 0;font-size:clamp(22px,6.2vw,29px);line-height:1.2}
+  .final h2::after{display:none}
+  .final h2 .red{color:var(--red2)}
+  .final .cta{margin-top:18px}
+  footer{padding:26px 20px 30px;text-align:center;color:var(--dim);font-size:12.5px;line-height:1.6}
+  footer .logo{justify-content:center;margin:8px 0 12px}
+  footer p{margin:0 auto;max-width:380px}
+  .footer-links{display:flex;justify-content:center;gap:18px;margin-top:12px;font-size:12px;font-weight:600;color:var(--muted)}
+  .footer-links a:hover{color:#fff;text-decoration:underline}
+
+  /* ---------- sticky bar ---------- */
+  .sticky{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:0;z-index:50;
+    width:min(480px,100%);padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.92) 32%);
+    transition:opacity .22s ease,transform .22s ease;
+  }
+  .sticky.hidden{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(18px)}
+  .sticky .cta{margin:0;min-height:54px;font-size:clamp(15px,4.4vw,17.5px);border-radius:13px;white-space:nowrap}
+  .sticky .chev{
+    width:30px;height:30px;border:2px solid rgba(255,255,255,.85);border-radius:50%;
+    display:grid;place-items:center;font-size:18px;
+  }
+  @media (max-height:700px){
+    .topbar{padding:8px 14px 6px}
+    .hero img{aspect-ratio:835/360}
+    h1{margin:10px 14px 0;font-size:26px}
+    .subtitle{margin:7px 18px 0;font-size:13.5px}
+    .offer{margin:10px 16px 0;padding:12px 14px 10px}
+    .offer .cta{margin-top:10px;min-height:50px}
+    .offer .microcopy{margin-top:6px;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .sticky,.faq summary .plus,.play{transition:none}
+  }
+</style>
 </head>
 <body>
-  <!-- Cabeçalho limpo e compacto -->
-  <header class="header">
-    <div class="container header-inner">
-      <a href="#topo" class="brand" aria-label="Resina Extreme">
-        <img src="assets/logo-resina.jpg" alt="Logo Resina Extreme 500 ml" class="brand-logo" width="34" height="34" />
-        <span class="brand-text">RESINA <strong>EXTREME</strong></span>
-      </a>
+<div class="page">
 
-      <nav class="header-nav" aria-label="Atalhos da página">
-        <a href="#como-funciona">Como funciona</a>
-        <a href="#demonstracao">Demonstração</a>
-        <a href="#ofertas">Ofertas</a>
-        <a href="#como-usar">Modo de uso</a>
-        <a href="#faq">FAQ</a>
-      </nav>
-
-      <a href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999"
-         class="btn btn-accent btn-sm header-cta"
-         data-kit-id="2"
-         target="_blank"
-         rel="noopener noreferrer">
-        Pedir 2 por R$ 109,99
-      </a>
+  <header class="topbar">
+    <div class="logo" aria-label="Resina Extreme">
+      <span class="x">X</span>
+      <span class="name">RESINA<small>EXTREME</small></span>
+    </div>
+    <div class="badge-pay">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01" stroke-linecap="round" stroke-width="2.4"/></svg>
+      <span>Pague só na<br />entrega</span>
     </div>
   </header>
 
-  <main id="topo">
-    <!-- 1. PRIMEIRA TELA MOBILE (Tudo visível acima da dobra sem rolagem longa) -->
-    <section class="hero" aria-labelledby="heroTitle">
-      <div class="container hero-grid">
-        <!-- Cabeçalho + foto lado a lado no mobile para não empurrar preço/CTA para baixo -->
-        <div class="hero-top">
-          <div class="hero-copy">
-            <h1 id="heroTitle" class="hero-title">Brilho espelhado e água escorrendo da lataria</h1>
-            <p class="hero-subtitle">Resina Extreme 500 ml para aplicar em casa, sem politriz.</p>
-          </div>
-
-          <a href="#demonstracao" class="hero-media-card" id="heroVideoTrigger" aria-label="Ver vídeo de apresentação da Resina Extreme">
-            <picture>
-              <source srcset="assets/hero-mulher-carro-opt.webp" type="image/webp" />
-              <img src="assets/prova-carro-branco.jpg"
-                   alt="Mulher segurando o frasco de Resina Extreme 500 ml ao lado de carro branco brilhando"
-                   width="720"
-                   height="900"
-                   fetchpriority="high" />
-            </picture>
-            <span class="hero-play-pill">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <span>Ver vídeo</span>
-            </span>
-          </a>
-        </div>
-
-        <!-- Bloco de oferta + CTA principal -->
-        <div class="hero-offer">
-          <div class="hero-offer-top">
-            <p class="hero-offer-label">2 frascos por <strong>R$ 109,99</strong></p>
-            <span class="tag-pill tag-green">Entrega garantida • Pague só na entrega</span>
-          </div>
-
-          <div class="hero-price-row" aria-hidden="true">
-            <span class="currency">R$</span>
-            <strong class="hero-price-whole">109</strong>
-            <span class="hero-price-cents">,99</span>
-            <span class="hero-price-unit">R$ 55,00 por frasco</span>
-          </div>
-
-          <a id="heroCta"
-             href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999"
-             class="btn btn-accent btn-lg btn-block hero-cta"
-             data-kit-id="2"
-             target="_blank"
-             rel="noopener noreferrer">
-            Pedir 2 por R$ 109,99 e pagar na entrega
-          </a>
-          <p class="cta-subcopy">
-            Você não paga nada agora. Preenche o pedido na Logzz e só paga ao entregador.
-          </p>
-
-          <ul class="hero-proofs" aria-label="Destaques do produto">
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v5l-4.5 7.5A3 3 0 0 0 8.1 20h7.8a3 3 0 0 0 2.6-4.5L14 8V3"/></svg>
-              <span>500 ml por frasco</span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
-              <span>Rende em média 8 a 10 aplicações por frasco, conforme o tamanho do veículo e a quantidade aplicada</span>
-            </li>
-            <li>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-              <span>Aplicação manual com microfibra</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. COMO FUNCIONA O PEDIDO (logo após a primeira tela) -->
-    <section id="como-funciona" class="band-light" aria-labelledby="comoFuncionaTitle">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">PEDIDO NA LOGZZ</p>
-          <h2 id="comoFuncionaTitle" class="section-title">Como funciona</h2>
-        </div>
-
-        <ol class="order-steps">
-          <li class="order-step">
-            <span class="step-num">1</span>
-            <p>Escolha o kit.</p>
-          </li>
-          <li class="order-step">
-            <span class="step-num">2</span>
-            <p>Preencha nome, CPF, telefone e endereço no formulário da Logzz.</p>
-          </li>
-          <li class="order-step">
-            <span class="step-num">3</span>
-            <p>Escolha o dia para receber.</p>
-          </li>
-          <li class="order-step order-step-final">
-            <span class="step-num">4</span>
-            <p><strong>Pague somente quando o produto estiver na sua mão.</strong></p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- 3. DEMONSTRAÇÃO E BENEFÍCIOS (contraste escuro editorial) -->
-    <section id="demonstracao" class="band-dark" aria-labelledby="demoTitle">
-      <div class="container">
-        <div class="demo-head">
-          <div>
-            <p class="stage-eyebrow">DEMONSTRAÇÃO REAL</p>
-            <h2 id="demoTitle" class="stage-title">Veja a Resina Extreme na prática</h2>
-          </div>
-
-          <div class="video-tabs" role="tablist" aria-label="Escolher vídeo">
-            <button type="button"
-                    class="video-tab is-active"
-                    role="tab"
-                    aria-selected="true"
-                    data-src="assets/video-demo-mulher.mp4"
-                    data-poster="assets/poster-demo-mulher.jpg"
-                    data-label="Demonstração • 10 s">
-              <span>01</span>
-              <strong>Demonstração</strong>
-              <em>10 s</em>
-            </button>
-            <button type="button"
-                    class="video-tab"
-                    role="tab"
-                    aria-selected="false"
-                    data-src="assets/video-apresentacao-homem.mp4"
-                    data-poster="assets/poster-apresentacao-homem.jpg"
-                    data-label="Apresentação • 12 s">
-              <span>02</span>
-              <strong>Apresentação</strong>
-              <em>12 s</em>
-            </button>
-          </div>
-        </div>
-
-        <div class="demo-grid">
-          <div class="demo-video-col">
-            <div class="theater-frame">
-              <div class="theater-frame-bar">
-                <span class="frame-label" id="showcaseLabel">Demonstração • 10 s</span>
-                <span class="frame-res">9:16</span>
-              </div>
-              <div class="video-shell" id="videoShell">
-                <video id="showcaseVideo"
-                       controls
-                       playsinline
-                       preload="none"
-                       poster="assets/poster-demo-mulher.jpg"
-                       aria-label="Vídeo de demonstração da Resina Extreme">
-                  <source src="assets/video-demo-mulher.mp4" type="video/mp4" />
-                  Seu navegador não suporta a reprodução de vídeo.
-                </video>
-                <button type="button"
-                        class="video-play-overlay"
-                        id="videoPlayBtn"
-                        aria-label="Reproduzir vídeo">
-                  <span class="play-circle" aria-hidden="true">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                  </span>
-                  <span class="play-caption">Toque para assistir</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="demo-video-cta">
-              <a href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999"
-                 class="btn btn-accent btn-lg btn-block"
-                 data-kit-id="2"
-                 target="_blank"
-                 rel="noopener noreferrer">
-                Pedir 2 por R$ 109,99 e pagar na entrega
-              </a>
-              <p class="demo-cta-note">
-                Você não paga nada agora. Preencha o pedido na Logzz e só pague ao entregador.
-              </p>
-            </div>
-          </div>
-
-          <div class="demo-info-col">
-            <div class="proof-pair">
-              <figure class="proof-thumb">
-                <picture>
-                  <source srcset="assets/prova-agua-opt.webp" type="image/webp" />
-                  <img src="assets/prova-repelencia-agua.jpg"
-                       alt="Teste visual com água formando gotículas no capô prata"
-                       width="720"
-                       height="900"
-                       loading="lazy" />
-                </picture>
-                <figcaption>Efeito hidrorrepelente no capô</figcaption>
-              </figure>
-              <figure class="proof-thumb">
-                <picture>
-                  <source srcset="assets/resina-vermelho-opt.webp" type="image/webp" />
-                  <img src="assets/resina-vermelho-opt.jpg"
-                       alt="Frasco Resina Extreme 500 ml com carro vermelho brilhante"
-                       width="560"
-                       height="700"
-                       loading="lazy" />
-                </picture>
-                <figcaption>Brilho espelhado em pintura vermelha</figcaption>
-              </figure>
-            </div>
-
-            <ul class="benefits-compact">
-              <li>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 8l6.5 4L12 16"/></svg>
-                <span>Realça a cor e o brilho em pinturas conservadas</span>
-              </li>
-              <li>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                <span>Efeito hidrorrepelente: a água escorre com facilidade</span>
-              </li>
-              <li>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
-                <span>Aplicação prática em casa após a lavagem</span>
-              </li>
-              <li>
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>Sem politriz — uso manual com microfibra</span>
-              </li>
-            </ul>
-
-            <p class="demo-disclaimer">
-              Resultado varia conforme estado da pintura, limpeza e aplicação. O produto não recupera verniz queimado, ferrugem, amassados ou riscos profundos.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. OFERTAS -->
-    <section id="ofertas" class="band-surface" aria-labelledby="ofertasTitle">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">ESCOLHA SEU KIT</p>
-          <h2 id="ofertasTitle" class="section-title">Ofertas com pagamento na entrega</h2>
-        </div>
-
-        <div class="kits-grid">
-          <article class="kit-card kit-card-featured">
-            <span class="kit-ribbon">Mais pedido</span>
-            <p class="kit-eyebrow">Entrega garantida</p>
-            <h3 class="kit-card-title">2 frascos (1 L)</h3>
-            <div class="kit-card-price">
-              <span class="currency">R$</span><strong>109</strong><span class="cents">,99</span>
-            </div>
-            <p class="kit-card-unit"><strong>R$ 55,00</strong> por frasco • estimativa de 16 a 20 aplicações (conforme o tamanho do veículo e a quantidade aplicada)</p>
-            <a href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999"
-               class="btn btn-accent btn-lg btn-block"
-               data-kit-id="2"
-               target="_blank"
-               rel="noopener noreferrer">
-              Pedir 2 por R$ 109,99 e pagar na entrega
-            </a>
-            <p class="kit-subcopy">Sem pagamento agora. Confira cobertura e frete no checkout da Logzz.</p>
-          </article>
-
-          <article class="kit-card kit-card-dark">
-            <span class="kit-ribbon kit-ribbon-amber">Menor preço por frasco</span>
-            <p class="kit-eyebrow">Entrega garantida</p>
-            <h3 class="kit-card-title">3 frascos (1,5 L)</h3>
-            <div class="kit-card-price">
-              <span class="currency">R$</span><strong>129</strong><span class="cents">,99</span>
-            </div>
-            <p class="kit-card-unit"><strong>R$ 43,33</strong> por frasco • estimativa de 24 a 30 aplicações (conforme o tamanho do veículo e a quantidade aplicada)</p>
-            <a href="https://entrega.logzz.com.br/pay/meml2wwxl/3-resinas"
-               class="btn btn-amber btn-lg btn-block"
-               data-kit-id="3"
-               target="_blank"
-               rel="noopener noreferrer">
-              Pedir 3 por R$ 129,99 e pagar na entrega
-            </a>
-            <p class="kit-subcopy kit-subcopy-dark">Sem pagamento agora. Confira cobertura e frete no checkout da Logzz.</p>
-          </article>
-
-          <article class="kit-card">
-            <p class="kit-eyebrow">Para testar • Entrega garantida</p>
-            <h3 class="kit-card-title">1 frasco (500 ml)</h3>
-            <div class="kit-card-price">
-              <span class="currency">R$</span><strong>99</strong><span class="cents">,99</span>
-            </div>
-            <p class="kit-card-unit">Estimativa de 8 a 10 aplicações por frasco (conforme o tamanho do veículo e a quantidade aplicada)</p>
-            <a href="https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida"
-               class="btn btn-outline btn-lg btn-block"
-               data-kit-id="1"
-               target="_blank"
-               rel="noopener noreferrer">
-              Pedir 1 por R$ 99,99 e pagar na entrega
-            </a>
-            <p class="kit-subcopy">Sem pagamento agora. Confira cobertura e frete no checkout da Logzz.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. MODO DE USO RESUMIDO -->
-    <section id="como-usar" class="band-light" aria-labelledby="comoUsarTitle">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-eyebrow">APLICAÇÃO MANUAL</p>
-          <h2 id="comoUsarTitle" class="section-title">Modo de uso</h2>
-        </div>
-
-        <ol class="usage-steps">
-          <li>
-            <span class="step-num">01</span>
-            <strong>Lavar</strong>
-            <p>Retire a sujeira da lataria com lavagem comum.</p>
-          </li>
-          <li>
-            <span class="step-num">02</span>
-            <strong>Aplicar na sombra</strong>
-            <p>Passe pouca quantidade por peça com a pintura limpa e fria.</p>
-          </li>
-          <li>
-            <span class="step-num">03</span>
-            <strong>Espalhar com microfibra</strong>
-            <p>Uniformize o produto com pano de microfibra limpo.</p>
-          </li>
-          <li>
-            <span class="step-num">04</span>
-            <strong>Lustrar</strong>
-            <p>Finalize com uma segunda microfibra seca para realçar o brilho.</p>
-          </li>
-        </ol>
-        <p class="usage-note">Siga sempre as orientações impressas no rótulo antes de aplicar.</p>
-      </div>
-    </section>
-
-    <!-- 6. TRANSPARÊNCIA E OBJEÇÕES -->
-    <section id="transparencia" class="band-surface" aria-labelledby="transparenciaTitle">
-      <div class="container">
-        <div class="notice-card">
-          <div class="notice-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          </div>
-          <div>
-            <h2 id="transparenciaTitle" class="notice-title">Antes de pedir</h2>
-            <p class="notice-text">
-              <strong>Importante:</strong> a Resina Extreme intensifica brilho e hidrorrepelência em pintura conservada. Ela não recupera verniz queimado, ferrugem, amassados ou riscos profundos.
-            </p>
-            <p class="notice-sub">
-              A plataforma Logzz informa <strong>garantia de 7 dias</strong>, com solicitações e suporte conduzidos diretamente pelo vendedor e pela Logzz.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. FAQ CURTO (somente as 7 perguntas essenciais) -->
-    <section id="faq" class="band-light band-last" aria-labelledby="faqTitle">
-      <div class="container faq-container">
-        <div class="section-head">
-          <p class="section-eyebrow">DÚVIDAS RÁPIDAS</p>
-          <h2 id="faqTitle" class="section-title">Perguntas frequentes</h2>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item is-open">
-            <button type="button" class="faq-trigger" aria-expanded="true">
-              <span>Como funciona o pagamento?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <p>O pagamento é feito somente na entrega (modelo Cash on Delivery da Logzz). Você não paga nada adiantado na internet e só acerta ao entregador com o produto em mãos.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>O que preciso preencher no formulário?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <p>No checkout da Logzz, você informa nome, CPF, telefone e endereço de entrega, e em seguida escolhe o dia disponível para receber.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Qual é o rendimento?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <p>Estimativa: rende em média 8 a 10 aplicações por frasco, conforme o tamanho do veículo e a quantidade aplicada (cerca de 16 a 20 no kit de 2 e 24 a 30 no kit de 3). Não se trata de garantia de rendimento.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Qual é a duração média?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <p>O efeito pode durar em média de 1 a 2 meses, variando conforme lavagens, sol, chuva e estado da pintura. Não é uma garantia de duração.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Precisa de politriz?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <p>Não. A aplicação é manual em casa, após a lavagem, usando apenas pano de microfibra limpo.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Como funciona a cobertura e o CEP?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <p>A disponibilidade de entrega na sua cidade, o eventual frete e as datas disponíveis são confirmados ao preencher nome, CPF, telefone e endereço no checkout da Logzz.</p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span>Qual é a garantia?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="faq-panel">
-              <p>A página da oferta na Logzz informa garantia de 7 dias. Solicitações e suporte pós-venda são tratados diretamente pelo vendedor e pela Logzz.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Rodapé legal discreto e legível -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <img src="assets/logo-resina.jpg" alt="Resina Extreme" class="brand-logo brand-logo-sm" width="28" height="28" loading="lazy" />
-          <span><strong>RESINA EXTREME</strong> — Página informativa de afiliado</span>
-        </div>
-        <div class="footer-links">
-          <a href="politica-de-privacidade.html">Política de Privacidade</a>
-          <a href="termos-de-uso.html">Termos de Uso</a>
-        </div>
-      </div>
-
-      <div class="footer-legal">
-        <p>
-          <strong>Divulgação de afiliado:</strong> Este conteúdo contém links de afiliado. Se você comprar por eles, posso receber uma comissão sem custo adicional para você. Checkout processado externamente pela Logzz.
-        </p>
-        <p>
-          Esta página tem caráter informativo e não é o site oficial do fabricante nem da plataforma Logzz. Não coletamos dados pessoais ou bancários aqui. Preço vigente, disponibilidade por CEP, eventual frete, garantia e suporte são confirmados pelo vendedor e pela Logzz.
-        </p>
-        <p>
-          Este site não é afiliado, endossado ou patrocinado pela Meta Platforms, Instagram, Google LLC ou YouTube.
-        </p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 8. BOTÃO FIXO MOBILE (slim, não cobre conteúdo) -->
-  <div class="mobile-bar">
-    <a id="mobileBarCta"
-       href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999"
-       class="btn btn-accent btn-block mobile-bar-btn"
-       data-kit-id="2"
-       target="_blank"
-       rel="noopener noreferrer">
-      Pedir 2 por R$ 109,99 — pagar na entrega
-    </a>
+  <div class="hero">
+    <picture>
+      <source srcset="assets/p-hero.webp" type="image/webp" />
+      <img src="assets/p-hero.jpg" alt="Mulher segurando um frasco de Resina Extreme ao lado de carro preto brilhando com gotas de água na lataria" width="835" height="430" fetchpriority="high" />
+    </picture>
   </div>
 
-  <script src="script.js?v=4"></script>
+  <h1>Brilho espelhado<br />e água escorrendo<br /><span class="red">da lataria</span></h1>
+  <p class="subtitle">Aplicação em casa, sem politriz</p>
+
+  <div class="offer">
+    <span class="ribbon">2 FRASCOS</span>
+    <div class="offer-grid">
+      <picture>
+        <source srcset="assets/p-kit2.webp" type="image/webp" />
+        <img src="assets/p-kit2.jpg" alt="Dois frascos de Resina Extreme de 500 ml" width="240" height="195" />
+      </picture>
+      <div>
+        <div class="kicker">2 frascos por</div>
+        <div class="price"><span class="rs">R$</span> 109,99</div>
+        <span class="per">R$ 55,00 por frasco</span>
+      </div>
+    </div>
+    <a class="cta checkout" data-kit="2" data-value="109.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999">
+      <span class="cart"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span>
+      <span>Pedir 2 por R$ 109,99<br />e pagar na entrega</span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <p class="microcopy"><span class="check">✓</span>Você não paga nada agora</p>
+  </div>
+
+  <div class="benefits">
+    <div class="benefit">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M10 3h4M10.5 3v3L8 9v10a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2.5-3V3"/><path d="M8 14h8"/></svg></span>
+      500 ml<br />por frasco
+    </div>
+    <div class="benefit">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></span>
+      Brilho<br />intenso
+    </div>
+    <div class="benefit">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.7"/></svg></span>
+      Efeito<br />hidrorrepelente
+    </div>
+  </div>
+
+  <section aria-labelledby="como-funciona">
+    <h2 id="como-funciona">Como funciona o pedido</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg><span class="num">1</span></span>
+        Escolha o kit
+      </div>
+      <div class="step">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5"/><circle cx="16" cy="16.5" r="2.2"/><path d="M13.5 20c.5-1.2 1.4-1.8 2.5-1.8s2 .6 2.5 1.8"/></svg><span class="num">2</span></span>
+        Preencha nome, CPF, telefone e endereço
+      </div>
+      <div class="step">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15.5l2 2 4-4"/></svg><span class="num">3</span></span>
+        Escolha o dia
+      </div>
+      <div class="step">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h.01M18 14.5h.01" stroke-linecap="round" stroke-width="2.4"/></svg><span class="num">4</span></span>
+        Pague somente ao receber
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="veja">
+    <h2 id="veja">Veja na prática</h2>
+    <div class="player-slot" id="playerSlot">
+      <button class="player" id="player" type="button" aria-label="Assistir à demonstração da Resina Extreme com som">
+        <picture>
+          <source srcset="assets/p-video-poster.webp" type="image/webp" />
+          <img src="assets/p-video-poster.jpg" alt="Apresentadora sorrindo segurando um frasco de 500 ml de Resina Extreme" width="540" height="960" loading="lazy" />
+        </picture>
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5-13-7.5z"/></svg></span>
+        <span class="demo-tag" aria-hidden="true">Toque para assistir • 16 s</span>
+      </button>
+    </div>
+    <p class="video-note">O vídeo carrega apenas após o toque, com som ativado e controles completos.</p>
+    <div class="benefits" style="margin-top:12px;border-top:0">
+      <div class="benefit">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7L12 3z"/></svg></span>
+        Brilho intenso
+      </div>
+      <div class="benefit">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5s6 6.6 6 11a6 6 0 1 1-12 0c0-4.4 6-11 6-11z"/></svg></span>
+        Efeito hidrorrepelente
+      </div>
+      <div class="benefit">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M4 16c3-1 4-6 8-7 3-.8 7 1 8 4-2 1-3 4-6 5-3.5 1.2-8 0-10-2z"/><path d="M4 16c2 2 5 3 8 2"/></svg></span>
+        Aplicação com microfibra
+      </div>
+    </div>
+    <div class="video-cta">
+      <a class="cta checkout" data-kit="2" data-value="109.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999">
+        <span>Pedir 2 por R$ 109,99 e pagar na entrega</span>
+        <span class="chev" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="kits">
+    <h2 id="kits">Escolha seu kit</h2>
+    <div class="kits">
+      <a class="kit featured checkout" data-kit="2" data-value="109.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999" aria-label="Pedir 2 frascos de Resina Extreme por R$ 109,99 e pagar na entrega">
+        <span class="tag">Mais pedido</span>
+        <span class="kit-grid">
+          <picture>
+            <source srcset="assets/p-kit2.webp" type="image/webp" />
+            <img src="assets/p-kit2.jpg" alt="Dois frascos de Resina Extreme" width="240" height="195" loading="lazy" />
+          </picture>
+          <span>
+            <h3>2 frascos</h3>
+            <span class="price"><span class="rs">R$</span> 109,99</span><br />
+            <span class="per">R$ 55,00 por frasco</span>
+          </span>
+        </span>
+        <span class="cta"><span>Pedir e pagar na entrega</span><span class="chev" aria-hidden="true">›</span></span>
+      </a>
+
+      <a class="kit tagged checkout" data-kit="3" data-value="129.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/3-resinas" aria-label="Pedir 3 frascos de Resina Extreme por R$ 129,99 e pagar na entrega">
+        <span class="tag orange">Menor preço por frasco</span>
+        <span class="kit-grid">
+          <picture>
+            <source srcset="assets/p-kit3.webp" type="image/webp" />
+            <img src="assets/p-kit3.jpg" alt="Três frascos de Resina Extreme" width="260" height="195" loading="lazy" />
+          </picture>
+          <span>
+            <h3>3 frascos</h3>
+            <span class="price"><span class="rs">R$</span> 129,99</span><br />
+            <span class="per">R$ 43,33 por frasco</span>
+          </span>
+        </span>
+        <span class="cta"><span>Pedir e pagar na entrega</span><span class="chev" aria-hidden="true">›</span></span>
+      </a>
+
+      <a class="kit checkout" data-kit="1" data-value="99.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida" aria-label="Pedir 1 frasco de Resina Extreme por R$ 99,99 e pagar na entrega">
+        <span class="kit-grid">
+          <picture>
+            <source srcset="assets/p-kit1.webp" type="image/webp" />
+            <img src="assets/p-kit1.jpg" alt="Um frasco de Resina Extreme" width="125" height="200" loading="lazy" />
+          </picture>
+          <span>
+            <h3>1 frasco</h3>
+            <span class="price"><span class="rs">R$</span> 99,99</span><br />
+            <span class="per">Para testar</span>
+          </span>
+        </span>
+        <span class="cta"><span>Pedir e pagar na entrega</span><span class="chev" aria-hidden="true">›</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="aplicar">
+    <h2 id="aplicar">Como aplicar</h2>
+    <div class="steps">
+      <div class="step">
+        <span class="ic"><span class="num tl">1</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><path d="M4 16l1.6-5.2A2 2 0 0 1 7.5 9.5h9a2 2 0 0 1 1.9 1.3L20 16"/><path d="M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/><path d="M9.3 19h5.4"/></svg></span>
+        Lave o veículo
+      </div>
+      <div class="step">
+        <span class="ic"><span class="num tl">2</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2L19 19M19 5l-1.8 1.8M6.8 17.2L5 19"/></svg></span>
+        Aplique na sombra
+      </div>
+      <div class="step">
+        <span class="ic"><span class="num tl">3</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><path d="M4 16c3-1 4-6 8-7 3-.8 7 1 8 4-2 1-3 4-6 5-3.5 1.2-8 0-10-2z"/><path d="M4 16c2 2 5 3 8 2"/></svg></span>
+        Espalhe com microfibra
+      </div>
+      <div class="step">
+        <span class="ic"><span class="num tl">4</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true"><path d="M11 4l1.5 4.5L17 10l-4.5 1.5L11 16l-1.5-4.5L5 10l4.5-1.5L11 4z"/><path d="M18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/></svg></span>
+        Lustre para finalizar
+      </div>
+    </div>
+    <div class="apply-img">
+      <picture>
+        <source srcset="assets/p-apply.webp" type="image/webp" />
+        <img src="assets/p-apply.jpg" alt="Mão espalhando Resina Extreme com pano de microfibra sobre lataria molhada" width="800" height="174" loading="lazy" />
+      </picture>
+    </div>
+  </section>
+
+  <section aria-labelledby="antes">
+    <h2 id="antes">Antes de pedir</h2>
+    <div class="alerts">
+      <div class="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff9a2e" stroke-width="1.8" aria-hidden="true"><path d="M12 3.5L22 20H2L12 3.5z" stroke-linejoin="round"/><path d="M12 10v4.5" stroke-linecap="round"/><circle cx="12" cy="17.2" r=".6" fill="#ff9a2e"/></svg>
+        <div>
+          <strong>Não recupera pintura queimada nem riscos profundos.</strong>
+          <p>O Resina Extreme realça o brilho e o efeito hidrorrepelente em pinturas em bom estado.</p>
+        </div>
+      </div>
+      <div class="alert shield">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ff2a1f" stroke-width="1.8" aria-hidden="true"><path d="M12 3l7 2.5V11c0 4.8-3 8.2-7 10-4-1.8-7-5.2-7-10V5.5L12 3z" stroke-linejoin="round"/><path d="M9 11.5l2.2 2.2L15.5 9.5"/></svg>
+        <div>
+          <strong>Garantia de 7 dias pela Logzz</strong>
+          <p>Compra protegida do início ao fim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq">
+    <h2 id="faq">Perguntas frequentes</h2>
+    <div class="faq">
+      <details>
+        <summary>Posso pagar na entrega?<span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">Sim. Você faz o pedido, escolhe o dia da entrega e paga somente quando receber o produto. Nada é cobrado agora.</p>
+      </details>
+      <details>
+        <summary>Quanto rende cada frasco?<span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">Rende em média de 8 a 10 aplicações por frasco, conforme o tamanho do veículo e a quantidade aplicada. É uma estimativa, não uma garantia — o efeito pode durar em média de 1 a 2 meses, variando conforme lavagens, sol, chuva e estado da pintura.</p>
+      </details>
+      <details>
+        <summary>Como é a aplicação?<span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">Lave o veículo, aplique o produto na sombra, espalhe com um pano de microfibra e lustre para finalizar. Não precisa de politriz.</p>
+      </details>
+      <details>
+        <summary>Vocês entregam na minha cidade?<span class="plus" aria-hidden="true">+</span></summary>
+        <p class="answer">A disponibilidade de entrega é confirmada durante o pedido na Logzz, depois que você preenche nome, CPF, telefone e endereço e escolhe o dia. Se houver cobertura para o seu endereço, você paga só ao receber.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="final" id="finalCta">
+    <div class="small">Garanta o seu kit agora</div>
+    <h2>Pedir 2 por R$ 109,99 <span class="red">e pagar na entrega</span></h2>
+    <a class="cta checkout" data-kit="2" data-value="109.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999">
+      <span class="cart"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg></span>
+      <span>Pedir 2 por R$ 109,99 e pagar na entrega</span>
+      <span class="chev" aria-hidden="true">›</span>
+    </a>
+    <p class="microcopy"><span class="check">✓</span>Você não paga nada agora</p>
+  </div>
+
+  <footer id="rodape">
+    <div>Página de afiliado</div>
+    <div class="logo" aria-label="Resina Extreme">
+      <span class="x">X</span>
+      <span class="name">RESINA<small>EXTREME</small></span>
+    </div>
+    <p>Produto vendido e entregue pela Logzz. O pagamento é feito somente na entrega, e a garantia de 7 dias é da Logzz. Resultados de brilho e duração variam conforme o estado da pintura e os cuidados com o veículo.</p>
+    <div class="footer-links">
+      <a href="politica-de-privacidade.html">Política de Privacidade</a>
+      <a href="termos-de-uso.html">Termos de Uso</a>
+    </div>
+  </footer>
+</div>
+
+<div class="sticky" id="stickyBar">
+  <a class="cta checkout" data-kit="2" data-value="109.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999">
+    <span>Pedir agora — pagar na entrega</span>
+    <span class="chev" aria-hidden="true">›</span>
+  </a>
+</div>
+
+<script>
+(function () {
+  /* URL do vídeo de demonstração (MP4 na mesma pasta pública). */
+  var VIDEO_SRC = "video-mulher-ruiva-resina.mp4";
+  var VIDEO_POSTER = "assets/p-video-poster.jpg";
+
+  /* Preserva UTMs e fbclid da URL nos links de checkout da Logzz */
+  var params = new URLSearchParams(window.location.search);
+  var keep = [];
+  params.forEach(function (value, key) {
+    if (/^utm_/i.test(key) || key === "fbclid") keep.push([key, value]);
+  });
+  function withTracking(href) {
+    if (!keep.length) return href;
+    var url = new URL(href);
+    keep.forEach(function (pair) {
+      if (!url.searchParams.has(pair[0])) url.searchParams.set(pair[0], pair[1]);
+    });
+    return url.toString();
+  }
+
+  document.querySelectorAll("a.checkout").forEach(function (link) {
+    link.href = withTracking(link.href);
+    link.addEventListener("click", function () {
+      link.href = withTracking(link.href);
+      var kit = link.getAttribute("data-kit");
+      var value = parseFloat(link.getAttribute("data-value")) || 0;
+      if (window.fbq) {
+        fbq("track", "InitiateCheckout", {
+          content_name: "Resina Extreme " + kit + (kit === "1" ? " frasco" : " frascos"),
+          content_ids: ["resina-extreme-" + kit],
+          content_type: "product",
+          num_items: parseInt(kit, 10),
+          value: value,
+          currency: "BRL"
+        });
+        fbq("trackCustom", "CliqueCheckout", { kit: kit, value: value, currency: "BRL" });
+      }
+    });
+  });
+
+  /* Esconde o botão fixo no CTA final/rodapé, durante reprodução do vídeo ou quando o player está perto da borda inferior */
+  var sticky = document.getElementById("stickyBar");
+  var playerSlot = document.getElementById("playerSlot");
+  var activeVideo = null;
+  var visibleFooter = new Set();
+
+  function updateSticky() {
+    if (!sticky) return;
+    var hideForFooter = visibleFooter.size > 0;
+    var hideForVideo = false;
+    if (activeVideo && !activeVideo.paused && !activeVideo.ended) {
+      hideForVideo = true;
+    } else if (playerSlot) {
+      var r = playerSlot.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (r.bottom > 100 && r.bottom <= vh + 28 && r.top < vh - 80) {
+        hideForVideo = true;
+      }
+    }
+    sticky.classList.toggle("hidden", hideForFooter || hideForVideo);
+  }
+
+  window.addEventListener("scroll", updateSticky, { passive: true });
+  window.addEventListener("resize", updateSticky, { passive: true });
+
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) visibleFooter.add(entry.target);
+        else visibleFooter.delete(entry.target);
+      });
+      updateSticky();
+    }, { threshold: 0.12 });
+    [document.getElementById("finalCta"), document.getElementById("rodape")].forEach(function (t) {
+      if (t) io.observe(t);
+    });
+  }
+
+  /* Player: carrega somente após interação, com som e AssistiuVideo uma única vez */
+  var player = document.getElementById("player");
+  var videoFired = false;
+  if (player) {
+    player.addEventListener("click", function () {
+      if (!videoFired) {
+        videoFired = true;
+        if (window.fbq) fbq("trackCustom", "AssistiuVideo", { content_name: "Resina Extreme demonstração" });
+      }
+      if (VIDEO_SRC) {
+        var video = document.createElement("video");
+        video.src = VIDEO_SRC;
+        video.controls = true;
+        video.autoplay = true;
+        video.muted = false;
+        video.playsInline = true;
+        video.poster = VIDEO_POSTER;
+        video.setAttribute("aria-label", "Vídeo de demonstração da Resina Extreme");
+        video.addEventListener("play", updateSticky);
+        video.addEventListener("pause", updateSticky);
+        video.addEventListener("ended", updateSticky);
+        activeVideo = video;
+        player.replaceWith(video);
+        updateSticky();
+        video.play().catch(function () {});
+      }
+    });
+  }
+
+  updateSticky();
+})();
+</script>
 </body>
 </html>
