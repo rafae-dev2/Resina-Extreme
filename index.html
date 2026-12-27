@@ -163,7 +163,7 @@
         <div class="demo-head">
           <div>
             <p class="stage-eyebrow">DEMONSTRAÇÃO REAL</p>
-            <h2 id="demoTitle" class="stage-title">Água escorrendo e brilho na lataria</h2>
+            <h2 id="demoTitle" class="stage-title">Veja a Resina Extreme na prática</h2>
           </div>
 
           <div class="video-tabs" role="tablist" aria-label="Escolher vídeo">
@@ -171,25 +171,23 @@
                     class="video-tab is-active"
                     role="tab"
                     aria-selected="true"
-                    data-src="assets/video-resina-oferta-2por109.mp4"
-                    data-poster="assets/poster-oferta-opt.jpg"
-                    data-label="Teste de água • 35 s"
-                    data-chapters="true">
+                    data-src="assets/video-demo-mulher.mp4"
+                    data-poster="assets/poster-demo-mulher.jpg"
+                    data-label="Demonstração • 10 s">
               <span>01</span>
-              <strong>Teste de água</strong>
-              <em>35 s</em>
+              <strong>Demonstração</strong>
+              <em>10 s</em>
             </button>
             <button type="button"
                     class="video-tab"
                     role="tab"
                     aria-selected="false"
-                    data-src="assets/video-mulher-premium-fx.mp4"
-                    data-poster="assets/poster-mulher-premium-fx.jpg"
-                    data-label="Apresentação • 16 s"
-                    data-chapters="false">
+                    data-src="assets/video-apresentacao-homem.mp4"
+                    data-poster="assets/poster-apresentacao-homem.jpg"
+                    data-label="Apresentação • 12 s">
               <span>02</span>
               <strong>Apresentação</strong>
-              <em>16 s</em>
+              <em>12 s</em>
             </button>
           </div>
         </div>
@@ -198,17 +196,42 @@
           <div class="demo-video-col">
             <div class="theater-frame">
               <div class="theater-frame-bar">
-                <span class="frame-label" id="showcaseLabel">Teste de água • 35 s</span>
+                <span class="frame-label" id="showcaseLabel">Demonstração • 10 s</span>
                 <span class="frame-res">9:16</span>
               </div>
-              <video id="showcaseVideo"
-                     controls
-                     playsinline
-                     preload="none"
-                     poster="assets/poster-oferta-opt.jpg">
-                <source src="assets/video-resina-oferta-2por109.mp4" type="video/mp4" />
-                Seu navegador não suporta a reprodução de vídeo.
-              </video>
+              <div class="video-shell" id="videoShell">
+                <video id="showcaseVideo"
+                       controls
+                       playsinline
+                       preload="none"
+                       poster="assets/poster-demo-mulher.jpg"
+                       aria-label="Vídeo de demonstração da Resina Extreme">
+                  <source src="assets/video-demo-mulher.mp4" type="video/mp4" />
+                  Seu navegador não suporta a reprodução de vídeo.
+                </video>
+                <button type="button"
+                        class="video-play-overlay"
+                        id="videoPlayBtn"
+                        aria-label="Reproduzir vídeo">
+                  <span class="play-circle" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <span class="play-caption">Toque para assistir</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="demo-video-cta">
+              <a href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999"
+                 class="btn btn-accent btn-lg btn-block"
+                 data-kit-id="2"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Pedir 2 por R$ 109,99 e pagar na entrega
+              </a>
+              <p class="demo-cta-note">
+                Você não paga nada agora. Preencha o pedido na Logzz e só pague ao entregador.
+              </p>
             </div>
           </div>
 
@@ -258,7 +281,7 @@
             </ul>
 
             <p class="demo-disclaimer">
-              Resultado varia conforme estado da pintura, limpeza e aplicação.
+              Resultado varia conforme estado da pintura, limpeza e aplicação. O produto não recupera verniz queimado, ferrugem, amassados ou riscos profundos.
             </p>
           </div>
         </div>
@@ -449,8 +472,7 @@
               <span class="faq-icon" aria-hidden="true">+</span>
             </button>
             <div class="faq-panel">
-              <p>A disponibilidade de entrega na sua cidade, o eventual frete e as datas disponíveis são confirmados ao preencher seu endereço no checkout da Logzz.</p>
-              <div id="cepCheckMount"></div>
+              <p>A disponibilidade de entrega na sua cidade, o eventual frete e as datas disponíveis são confirmados ao preencher nome, CPF, telefone e endereço no checkout da Logzz.</p>
             </div>
           </div>
 
@@ -508,8 +530,6 @@
     </a>
   </div>
 
-  <script src="cidades-cobertura.js?v=1"></script>
-  <script src="cep.js?v=2"></script>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

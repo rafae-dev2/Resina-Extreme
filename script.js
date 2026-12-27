@@ -95,12 +95,21 @@
     return sec.className.split(' ')[0] || 'pagina';
   }
 
-  // Video tabs inside #demonstracao
+  // Video tabs & tap-to-play overlay inside #demonstracao (zero heavy download before interaction)
   var showcaseVideo = document.getElementById('showcaseVideo');
   var showcaseLabel = document.getElementById('showcaseLabel');
+  var videoPlayBtn = document.getElementById('videoPlayBtn');
   var videoTabs = Array.prototype.slice.call(document.querySelectorAll('.video-tab'));
 
-  function activateVideoTab(tab, autoplay) {
+  function showPlayOverlay() {
+    if (videoPlayBtn) videoPlayBtn.hidden = false;
+  }
+
+  function hidePlayOverlay() {
+    if (videoPlayBtn) videoPlayBtn.hidden = true;
+  }
+
+  function activateVideoTab(tab) {
     if (!tab) return;
     var src = tab.getAttribute('data-src');
     var poster = tab.getAttribute('data-poster') || '';
@@ -116,33 +125,47 @@
 
     if (showcaseVideo && src) {
       var sourceEl = showcaseVideo.querySelector('source');
-      if (sourceEl && sourceEl.getAttribute('src') !== src) {
+      var changed = sourceEl && sourceEl.getAttribute('src') !== src;
+      if (changed) {
+        try { showcaseVideo.pause(); } catch (_) {}
         sourceEl.setAttribute('src', src);
         showcaseVideo.setAttribute('poster', poster);
+        showcaseVideo.setAttribute('preload', 'none');
         showcaseVideo.load();
-      }
-      if (autoplay) {
-        showcaseVideo.play().catch(function () {});
+        showPlayOverlay();
       }
     }
   }
 
   videoTabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      activateVideoTab(tab, true);
+      activateVideoTab(tab);
     });
   });
 
-  // Hero photo/play trigger scrolls smoothly to #demonstracao and switches to the 16s presentation video
+  if (videoPlayBtn && showcaseVideo) {
+    videoPlayBtn.addEventListener('click', function () {
+      hidePlayOverlay();
+      showcaseVideo.setAttribute('preload', 'auto');
+      showcaseVideo.play().catch(function () {
+        showPlayOverlay();
+      });
+    });
+
+    showcaseVideo.addEventListener('play', hidePlayOverlay);
+    showcaseVideo.addEventListener('ended', showPlayOverlay);
+  }
+
+  // Hero photo/play trigger scrolls smoothly to #demonstracao (keeps Demonstração tab ready, no autoplay)
   var heroVideoTrigger = document.getElementById('heroVideoTrigger');
   if (heroVideoTrigger) {
     heroVideoTrigger.addEventListener('click', function (e) {
       var demoSection = document.getElementById('demonstracao');
-      var presentationTab = document.querySelector('.video-tab[data-src*="video-mulher-premium-fx"]');
+      var demoTab = document.querySelector('.video-tab[data-src*="video-demo-mulher"]');
       if (demoSection) {
         e.preventDefault();
         demoSection.scrollIntoView({ behavior: 'smooth' });
-        if (presentationTab) activateVideoTab(presentationTab, false);
+        if (demoTab) activateVideoTab(demoTab);
       }
     });
   }
@@ -201,7 +224,7 @@
     });
   });
 
-  // Custom event when user plays a product video (once per src)
+  // Custom event when user starts playing a video (fires once per video src)
   var trackedVideos = {};
   if (showcaseVideo) {
     showcaseVideo.addEventListener('play', function () {
