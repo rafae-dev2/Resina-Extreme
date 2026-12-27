@@ -1108,6 +1108,7 @@ code {
 
 .photo-tile img {
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 18%;
@@ -1369,7 +1370,7 @@ code {
 /* Responsive */
 @media (max-width: 1024px) {
   .pdp-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
   .buy-box {
@@ -1398,7 +1399,7 @@ code {
   .pdp-strip,
   .steps-row,
   .theater-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .video-stage {
@@ -1411,7 +1412,7 @@ code {
   }
 
   .video-tabs {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .theater-actions {
@@ -1420,7 +1421,7 @@ code {
   }
 
   .pdp-gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .thumb-list {
@@ -1482,7 +1483,7 @@ code {
   }
 
   .footer {
-    padding-bottom: 5.5rem;
+    padding-bottom: 8.5rem;
   }
 }
 
@@ -1540,7 +1541,7 @@ code {
   flex-direction: column;
   align-items: flex-start;
   gap: 0.14rem;
-  padding: 0.82rem 0.85rem;
+  padding: 1.02rem 0.72rem 0.78rem;
   background: var(--surface-alt);
   border: 1.5px solid var(--border-strong);
   border-radius: 8px;
@@ -1562,16 +1563,17 @@ code {
 
 .kit-opt-badge {
   position: absolute;
-  top: -9px;
-  right: 8px;
-  padding: 0.14rem 0.5rem;
+  top: -10px;
+  right: 6px;
+  padding: 0.14rem 0.44rem;
   border-radius: 999px;
   background: var(--accent);
   color: #ffffff;
-  font-size: 0.65rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .kit-opt-badge-dark {
@@ -1813,13 +1815,18 @@ code {
 }
 .mobile-bar { flex-wrap: wrap; padding-bottom: calc(0.65rem + env(safe-area-inset-bottom)); }
 
-/* Checador de CEP */
-.cep-check { margin: 12px 0 6px; }
+/* Checador de CEP + contenção de largura no Buy Box e PDP */
+body { overflow-x: clip; }
+.pdp-grid > *, .pdp-gallery, .pdp-info, .buy-box, .stage-wrap, .theater-grid > * { min-width: 0; max-width: 100%; }
+.buy-actions { grid-template-columns: minmax(0, 1fr); }
+.buy-box .btn { max-width: 100%; white-space: normal; line-height: 1.25; }
+.buy-box .btn-lg { padding: 0.82rem 0.95rem; font-size: 0.9rem; }
+.cep-check { margin: 12px 0 6px; min-width: 0; max-width: 100%; }
 .cep-check-label { display: block; font-size: 14px; font-weight: 600; color: #ffffff; margin-bottom: 6px; }
-.cep-check-row { display: flex; gap: 8px; }
-.cep-check-input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; }
+.cep-check-row { display: flex; gap: 8px; width: 100%; min-width: 0; }
+.cep-check-input { flex: 1 1 0%; width: 0; min-width: 0; max-width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); color: #fff; font-size: 16px; }
 .cep-check-input::placeholder { color: rgba(255,255,255,0.55); }
-.cep-check-row .btn { white-space: nowrap; }
+.cep-check-row .btn { white-space: nowrap; flex-shrink: 0; padding: 0.5rem 0.85rem; }
 .cep-check-result { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; padding: 8px 10px; border-radius: 10px; display: none; }
 .cep-check-result.is-ok, .cep-check-result.is-no, .cep-check-result.is-warn, .cep-check-result.is-loading { display: block; }
 .cep-check-result.is-ok { background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.6); color: #d9fbe5; }
