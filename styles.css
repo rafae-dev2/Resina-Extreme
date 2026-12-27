@@ -640,6 +640,8 @@ img {
 .video-shell {
   position: relative;
   background: #12161e;
+  scroll-margin-top: 64px;
+  scroll-margin-bottom: 88px;
 }
 
 .theater-frame video {
@@ -753,13 +755,6 @@ img {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center 20%;
-}
-
-.proof-thumb-contain picture,
-.proof-thumb-contain img {
-  background: #050505;
-  object-fit: contain;
-  object-position: center center;
 }
 
 .proof-thumb figcaption {
@@ -1179,6 +1174,13 @@ img {
   border-top: 1px solid var(--border-strong);
   box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.09);
   padding: 0.55rem 0.9rem calc(0.55rem + env(safe-area-inset-bottom));
+  transition: transform 0.22s var(--ease), opacity 0.18s var(--ease);
+}
+
+body.hide-mobile-bar .mobile-bar {
+  transform: translateY(115%);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mobile-bar-btn {

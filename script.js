@@ -143,18 +143,44 @@
     });
   });
 
+  // Hide sticky mobile bar whenever the video is playing or its controls sit near the bottom edge
+  var videoShell = document.getElementById('videoShell');
+
+  function updateMobileBarVisibility() {
+    if (!videoShell || !showcaseVideo) return;
+    var isPlaying = !showcaseVideo.paused && !showcaseVideo.ended;
+    var r = videoShell.getBoundingClientRect();
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var controlsNearBottomBar = r.bottom > 110 && r.bottom <= vh + 28 && r.top < vh - 80;
+    document.body.classList.toggle('hide-mobile-bar', isPlaying || controlsNearBottomBar);
+  }
+
+  window.addEventListener('scroll', updateMobileBarVisibility, { passive: true });
+  window.addEventListener('resize', updateMobileBarVisibility, { passive: true });
+
   if (videoPlayBtn && showcaseVideo) {
     videoPlayBtn.addEventListener('click', function () {
       hidePlayOverlay();
       showcaseVideo.setAttribute('preload', 'auto');
+      updateMobileBarVisibility();
       showcaseVideo.play().catch(function () {
         showPlayOverlay();
+        updateMobileBarVisibility();
       });
     });
 
-    showcaseVideo.addEventListener('play', hidePlayOverlay);
-    showcaseVideo.addEventListener('ended', showPlayOverlay);
+    showcaseVideo.addEventListener('play', function () {
+      hidePlayOverlay();
+      updateMobileBarVisibility();
+    });
+    showcaseVideo.addEventListener('pause', updateMobileBarVisibility);
+    showcaseVideo.addEventListener('ended', function () {
+      showPlayOverlay();
+      updateMobileBarVisibility();
+    });
   }
+
+  updateMobileBarVisibility();
 
   // Hero photo/play trigger scrolls smoothly to #demonstracao (keeps Demonstração tab ready, no autoplay)
   var heroVideoTrigger = document.getElementById('heroVideoTrigger');
