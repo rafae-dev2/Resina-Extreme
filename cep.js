@@ -1,4 +1,4 @@
-/* Checador de cobertura por CEP (Resina Extreme) */
+/* Checador opcional de cidade por CEP (Resina Extreme) */
 (function () {
   var list = window.RESINA_COBERTURA || [];
   function norm(s) {
@@ -7,20 +7,18 @@
   var COVER = {};
   list.forEach(function (it) { COVER[norm(it[0]) + '|' + it[1]] = true; });
 
-  var cta = document.getElementById('buyBoxCta');
-  if (!cta || !cta.parentNode) return;
+  var mount = document.getElementById('cepCheckMount');
+  if (!mount) return;
   var wrap = document.createElement('div');
   wrap.className = 'cep-check';
   wrap.innerHTML =
-    '<label class="cep-check-label" for="cepInput">Veja se entregamos na sua cidade (só com o CEP):</label>' +
+    '<label class="cep-check-label" for="cepInput">Verificação opcional de cidade (consulta rápida aqui):</label>' +
     '<div class="cep-check-row">' +
     '  <input id="cepInput" class="cep-check-input" type="tel" inputmode="numeric" maxlength="9" placeholder="Digite seu CEP" autocomplete="postal-code" aria-label="Seu CEP">' +
     '  <button id="cepBtn" class="btn btn-outline btn-sm" type="button">Verificar</button>' +
     '</div>' +
     '<p id="cepResult" class="cep-check-result" role="status" aria-live="polite"></p>';
-  var note = cta.parentNode.querySelector('.checkout-note');
-  if (note && note.nextSibling) cta.parentNode.insertBefore(wrap, note.nextSibling);
-  else cta.parentNode.insertBefore(wrap, cta.nextSibling);
+  mount.appendChild(wrap);
 
   var input = wrap.querySelector('#cepInput');
   var btn = wrap.querySelector('#cepBtn');
@@ -57,16 +55,16 @@
         var city = d.localidade || '', uf = (d.uf || '').toUpperCase();
         var ok = !!COVER[norm(city) + '|' + uf];
         if (ok) {
-          show('ok', 'Boa notícia: <strong>entregamos em ' + city + '-' + uf + '</strong>. Toque no botão abaixo, confira seu CEP na Logzz e escolha o dia da entrega. Você paga na entrega.');
+          show('ok', 'Atendemos <strong>' + city + '-' + uf + '</strong>. No checkout da Logzz, preencha nome, CPF, telefone, endereço e escolha o dia da entrega. Você paga somente ao receber.');
           track('atendida', city, uf);
         } else {
-          show('no', 'Ainda não temos entrega em <strong>' + city + '-' + uf + '</strong>. Para não gerar um pedido que não pode ser entregue, recomendamos não concluir agora.');
+          show('no', 'Ainda não atendemos <strong>' + city + '-' + uf + '</strong>. Para não gerar pedido inviável, recomendamos não concluir agora.');
           track('nao_atendida', city, uf);
         }
       })
       .catch(function () {
         btn.disabled = false;
-        show('warn', 'Não foi possível consultar agora. Você também pode confirmar o CEP direto na Logzz pelo botão abaixo.');
+        show('warn', 'Não foi possível consultar agora. Você pode confirmar a cobertura ao preencher seu endereço na Logzz.');
       });
   }
 })();
