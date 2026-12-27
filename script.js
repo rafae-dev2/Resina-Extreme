@@ -11,8 +11,8 @@
       whole: '109',
       cents: ',99',
       priceText: 'R$ 109,99',
-      unitHtml: 'Sai por <strong>R$ 55,00</strong> cada frasco — por apenas R$ 10 a mais que 1 unidade',
-      buySub: 'R$ 109,99 (R$ 55,00 por frasco • entrega garantida)',
+      unitHtml: 'Sai por <strong>R$ 55,00</strong> por frasco • rende <strong>16 a 20 aplicações</strong> (só +R$ 10 que 1 unid.)',
+      buySub: 'R$ 109,99 (R$ 55,00/frasco • 16 a 20 aplicações)',
       ctaText: 'Consultar meu CEP — 2 por R$ 109,99',
       value: 109.99,
       url: 'https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999'
@@ -26,8 +26,8 @@
       whole: '129',
       cents: ',99',
       priceText: 'R$ 129,99',
-      unitHtml: 'Sai por <strong>R$ 43,33</strong> cada frasco de 500 ml (entrega garantida)',
-      buySub: 'R$ 129,99 (R$ 43,33 por frasco • entrega garantida)',
+      unitHtml: 'Sai por <strong>R$ 43,33</strong> por frasco • rende <strong>24 a 30 aplicações</strong>',
+      buySub: 'R$ 129,99 (R$ 43,33/frasco • 24 a 30 aplicações)',
       ctaText: 'Consultar meu CEP — 3 por R$ 129,99',
       value: 129.99,
       url: 'https://entrega.logzz.com.br/pay/meml2wwxl/3-resinas'
@@ -41,8 +41,8 @@
       whole: '99',
       cents: ',99',
       priceText: 'R$ 99,99',
-      unitHtml: 'Opção de entrada para testar 1 unidade de 500 ml (entrega garantida)',
-      buySub: 'R$ 99,99 (1 frasco de 500 ml • entrega garantida)',
+      unitHtml: 'Opção para testar 1 frasco de 500 ml • rende <strong>8 a 10 aplicações</strong>',
+      buySub: 'R$ 99,99 (1 frasco de 500 ml • 8 a 10 aplicações)',
       ctaText: 'Consultar meu CEP — 1 por R$ 99,99',
       value: 99.99,
       url: 'https://entrega.logzz.com.br/pay/meml2wwxl/1-por-9999-entrega-garantida'
@@ -301,6 +301,14 @@
       }
     });
   });
+
+  var switchToDemoBtn = document.getElementById('switchToDemoBtn');
+  if (switchToDemoBtn) {
+    switchToDemoBtn.addEventListener('click', function () {
+      var demoTab = document.querySelector('.video-tab[data-chapters="true"]');
+      if (demoTab) demoTab.click();
+    });
+  }
 
   chapterRows.forEach(function (row) {
     row.addEventListener('click', function () {

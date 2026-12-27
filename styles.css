@@ -1837,3 +1837,328 @@ code {
 .cep-check-result.is-no { background: #fff7dc !important; border: 1px solid #d4a017 !important; color: #5a4300 !important; }
 .cep-check-result.is-warn, .cep-check-result.is-loading { background: #f2f3f5 !important; color: #3f4652 !important; }
 .cep-check-result strong { color: #111318 !important; }
+
+/* ===================================================
+   UPGRADE EDITORIAL SECTIONS (Benefits, Usage, Honest Notice)
+   =================================================== */
+.section-eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Video theater summary box when Tab 01 (16s) is active */
+.alt-video-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--obsidian-border);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+}
+
+.alt-video-summary-head {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--amber);
+}
+
+.alt-video-points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.alt-video-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.91rem;
+  line-height: 1.48;
+  color: #e4e4e7;
+}
+
+.alt-video-points svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--amber);
+}
+
+.alt-video-points strong {
+  color: #ffffff;
+}
+
+.alt-video-switch {
+  align-self: flex-start;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-sm);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.58rem 0.95rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), color 0.16s var(--ease);
+}
+
+.alt-video-switch:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: rgba(245, 196, 81, 0.08);
+}
+
+/* Technical metrics strip (yield, durability, compatibility) */
+.metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--border-strong);
+  border-bottom: 1px solid var(--border);
+  margin: 1.35rem 0 1.65rem;
+}
+
+.metric-cell {
+  padding: 1.05rem 1rem 1.05rem 0;
+  border-right: 1px solid var(--border);
+}
+
+.metric-cell:not(:first-child) {
+  padding-left: 1.15rem;
+}
+
+.metric-cell:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.metric-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--text-strong);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 0.2rem;
+}
+
+.metric-label {
+  display: block;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* 2x2 editorial benefits grid with thin dividers */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem 2.25rem;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--border);
+}
+
+.benefit-item:nth-child(-n + 2) {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.benefit-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.benefit-item h3 {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.22rem;
+  color: var(--text-strong);
+}
+
+.benefit-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.52;
+  color: var(--text-muted);
+}
+
+/* 4-column editorial steps */
+.steps-row-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.45rem;
+}
+
+/* Honest expectations comparison (O que faz vs O que NÃO faz) */
+.honest-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 1.85rem 0 1.65rem;
+}
+
+.honest-head {
+  margin-bottom: 1.2rem;
+}
+
+.honest-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.8rem);
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: var(--text-strong);
+}
+
+.honest-subtitle {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.honest-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.honest-col {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem 1.3rem;
+}
+
+.honest-col-yes {
+  background: #f5fbf8;
+  border-color: #c7e7d8;
+}
+
+.honest-col-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-strong);
+}
+
+.honest-col-yes .honest-col-head {
+  color: var(--green);
+  border-bottom-color: #cbe8da;
+}
+
+.honest-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.62rem;
+}
+
+.honest-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.58rem;
+  font-size: 0.89rem;
+  line-height: 1.48;
+  color: var(--text);
+}
+
+.honest-list svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.honest-col-yes .honest-list svg {
+  color: var(--green);
+}
+
+.honest-col-no .honest-list svg {
+  color: #71717a;
+}
+
+@media (max-width: 1024px) {
+  .metrics-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-cell {
+    padding: 0.95rem 0.75rem 0.95rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .metric-cell:nth-child(odd) {
+    padding-left: 0;
+    padding-right: 1rem;
+    border-right: 1px solid var(--border);
+  }
+
+  .metric-cell:nth-child(even) {
+    padding-left: 1rem;
+    padding-right: 0;
+  }
+
+  .metric-cell:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .steps-row-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .benefits-grid,
+  .honest-grid,
+  .steps-row-4 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .benefit-item:nth-child(2) {
+    border-top: 1px solid var(--border);
+    padding-top: 0.95rem;
+  }
+
+  .honest-col {
+    padding: 1.05rem 1.05rem;
+  }
+
+  .alt-video-switch {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
