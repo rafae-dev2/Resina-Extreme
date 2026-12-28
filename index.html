@@ -216,6 +216,27 @@ window.__capiSend('ViewContent',__eidVC,__vcData);
   .video-note{
     margin:10px 16px 0;text-align:center;color:var(--dim);font-size:12px;line-height:1.4;
   }
+
+  /* ---------- lead form ---------- */
+  .leadform{margin:14px 16px 0;border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,#101418,#0a0a0c);padding:16px 15px 14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .leadform h2{font-size:19px;font-weight:900;line-height:1.2}
+  .leadform h2 .red{color:var(--red2)}
+  .leadform .sub{color:var(--muted);font-size:13.5px;font-weight:600;margin-top:4px}
+  .leadform label{display:block;font-size:13px;font-weight:800;margin-top:12px;color:#e8e8ea}
+  .leadform input{width:100%;margin-top:5px;padding:13px 12px;border-radius:11px;border:1px solid var(--line);
+    background:#17181c;color:#fff;font-size:16px;font-family:inherit}
+  .leadform input:focus{outline:2px solid var(--red);border-color:transparent}
+  button.cta{width:100%;border:1px solid rgba(255,120,110,.65);cursor:pointer;font-family:inherit;color:#fff}
+  .leadform .microcopy{margin-top:10px}
+  .lead-result{display:none;margin-top:14px;border-radius:12px;padding:13px 13px 5px;font-size:15px;font-weight:700;line-height:1.35}
+  .lead-result.show{display:block}
+  .lead-result.ok{background:rgba(22,160,60,.14);border:1px solid rgba(46,204,113,.55)}
+  .lead-result.warn{background:rgba(255,170,0,.10);border:1px solid rgba(255,170,0,.45)}
+  .lead-result .cta{margin-top:12px}
+  .cta.wa{background:linear-gradient(180deg,#2bd46b,#128c4a 60%,#0b6e39);border-color:rgba(120,255,170,.6);box-shadow:0 8px 26px rgba(18,140,74,.35)}
+
   .video-cta{margin:14px 16px 0}
   .video-cta .cta{margin-top:0;min-height:54px;font-size:clamp(15.5px,4.4vw,17.5px)}
 
@@ -366,6 +387,35 @@ window.__capiSend('ViewContent',__eidVC,__vcData);
     </a>
     <p class="microcopy"><span class="check">✓</span>Você não paga nada agora</p>
   </div>
+
+
+  <form class="leadform" id="leadForm" name="leads-resina" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <h2>Confira se entregamos <span class="red">na sua cidade</span></h2>
+    <p class="sub">Preencha rapidinho — você <strong>não paga nada agora</strong>. O pagamento é só na entrega.</p>
+    <input type="hidden" name="form-name" value="leads-resina" />
+    <p style="display:none"><label>Não preencha: <input name="bot-field" /></label></p>
+    <label for="lf-nome">Seu nome</label>
+    <input id="lf-nome" name="nome" type="text" autocomplete="name" placeholder="Ex.: Carlos Silva" required />
+    <label for="lf-whats">Seu WhatsApp</label>
+    <input id="lf-whats" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" placeholder="(00) 00000-0000" required />
+    <label for="lf-cep">Seu CEP</label>
+    <input id="lf-cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required />
+    <input type="hidden" name="cidade" id="lf-cidade" />
+    <input type="hidden" name="cobertura" id="lf-cobertura" />
+    <button type="submit" class="cta" id="lf-btn"><span>Verificar entrega na minha cidade</span><span class="chev" aria-hidden="true">›</span></button>
+    <p class="microcopy"><span class="check">✓</span>Sem compromisso: é só a consulta da sua cidade</p>
+    <div class="lead-result ok" id="leadOk">
+      <p id="leadOkMsg"></p>
+      <a class="cta checkout" data-kit="2" data-value="109.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999"><span>Pedir 2 por R$ 109,99<br />e pagar na entrega</span><span class="chev" aria-hidden="true">›</span></a>
+      <p class="microcopy"><span class="check">✓</span>No próximo passo você coloca o endereço e escolhe o dia</p>
+      <a class="cta wa" id="leadWa2" href="https://wa.me/5564936203735" target="_blank" rel="noopener"><span>Prefiro fechar pelo WhatsApp</span><span class="chev" aria-hidden="true">›</span></a>
+    </div>
+    <div class="lead-result warn" id="leadWarn">
+      <p id="leadWarnMsg"></p>
+      <a class="cta checkout" data-kit="2" data-value="109.99" href="https://entrega.logzz.com.br/pay/meml2wwxl/2-por-10999"><span>Continuar meu pedido mesmo assim</span><span class="chev" aria-hidden="true">›</span></a>
+      <a class="cta wa" id="leadWa" href="https://wa.me/5564936203735" target="_blank" rel="noopener"><span>Chamar no WhatsApp</span><span class="chev" aria-hidden="true">›</span></a>
+    </div>
+  </form>
 
   <div class="benefits">
     <div class="benefit">
@@ -705,6 +755,72 @@ window.__capiSend('ViewContent',__eidVC,__vcData);
   }
 
   updateSticky();
+})();
+</script>
+
+<script>
+(function () {
+  var CIDADES = {"abreu e lima|pe":1,"bayeux|pb":1,"belo horizonte|mg":1,"cabedelo|pb":1,"cabo de santo agostinho|pe":1,"camaragibe|pe":1,"campo grande|ms":1,"cariacica|es":1,"curitiba|pr":1,"fortaleza|ce":1,"goiania|go":1,"guarapari|es":1,"igarassu|pe":1,"jaboatao dos guararapes|pe":1,"joao pessoa|pb":1,"manaus|am":1,"natal|rn":1,"navegantes|sc":1,"olinda|pe":1,"porto alegre|rs":1,"recife|pe":1,"rio de janeiro|rj":1,"salvador|ba":1,"serra|es":1,"sao lourenco da mata|pe":1,"sao luis|ma":1,"sao paulo|sp":1,"teresina|pi":1,"vila velha|es":1,"vitoria|es":1};
+  function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();}
+  var form = document.getElementById("leadForm");
+  if (!form) return;
+  var nome = document.getElementById("lf-nome"), whats = document.getElementById("lf-whats"), cep = document.getElementById("lf-cep");
+  var btn = document.getElementById("lf-btn");
+  whats.addEventListener("input", function () {
+    var d = whats.value.replace(/\D/g, "").slice(0, 11);
+    whats.value = d.length > 6 ? "(" + d.slice(0,2) + ") " + d.slice(2, d.length-4) + "-" + d.slice(-4) : d.length > 2 ? "(" + d.slice(0,2) + ") " + d.slice(2) : d;
+  });
+  cep.addEventListener("input", function () {
+    var d = cep.value.replace(/\D/g, "").slice(0, 8);
+    cep.value = d.length > 5 ? d.slice(0,5) + "-" + d.slice(5) : d;
+  });
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var n = nome.value.trim(), w = whats.value.replace(/\D/g, ""), c = cep.value.replace(/\D/g, "");
+    if (n.length < 3) { nome.focus(); return; }
+    if (w.length < 10) { whats.focus(); return; }
+    if (c.length !== 8) { cep.focus(); return; }
+    btn.disabled = true; btn.querySelector("span").textContent = "Consultando sua cidade...";
+    document.getElementById("leadOk").classList.remove("show");
+    document.getElementById("leadWarn").classList.remove("show");
+    function finish(cidade, uf, cobertura) {
+      document.getElementById("lf-cidade").value = cidade ? cidade + "/" + uf : "";
+      document.getElementById("lf-cobertura").value = cobertura;
+      try {
+        fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form)).toString() }).catch(function () {});
+      } catch (e) {}
+      if (window.fbq) {
+        var eid = window.__eid ? window.__eid("Lead") : undefined;
+        var ld = { content_name: "Resina Extreme - Form Presell", cidade: cidade || "", cobertura: cobertura };
+        fbq("track", "Lead", ld, eid ? { eventID: eid } : undefined);
+        if (eid && window.__capiSend) window.__capiSend("Lead", eid, ld);
+      }
+      var primeiro = n.split(" ")[0];
+      var waText = "Oi! Sou " + n + ", de " + (cidade ? cidade + "/" + uf : "CEP " + c) + ". Quero a Resina Extreme 2 por R$ 109,99 pagando na entrega. Pode confirmar a entrega pra mim?";
+      document.getElementById("leadWa").href = "https://wa.me/5564936203735?text=" + encodeURIComponent(waText);
+      document.getElementById("leadWa2").href = "https://wa.me/5564936203735?text=" + encodeURIComponent(waText);
+      if (cobertura === "sim") {
+        document.getElementById("leadOkMsg").textContent = "Boa notícia, " + primeiro + "! Entregamos em " + cidade + "/" + uf + " com entrega garantida. É só pedir — você só paga quando receber.";
+        document.getElementById("leadOk").classList.add("show");
+        document.getElementById("leadOk").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        document.getElementById("leadWarnMsg").textContent = (cidade ? cidade + "/" + uf + " não está na nossa lista principal de cidades" : "Não consegui consultar seu CEP agora") + ", mas atendemos várias cidades vizinhas com raio de entrega. Confirma no próximo passo ou chama no WhatsApp que a gente verifica pra você, " + primeiro + ".";
+        document.getElementById("leadWarn").classList.add("show");
+        document.getElementById("leadWarn").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      btn.disabled = false; btn.querySelector("span").textContent = "Verificar entrega na minha cidade";
+    }
+    fetch("https://viacep.com.br/ws/" + c + "/json/")
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && !j.erro && j.localidade) {
+          var key = norm(j.localidade) + "|" + norm(j.uf);
+          finish(j.localidade, (j.uf || "").toUpperCase(), CIDADES[key] ? "sim" : "nao");
+        } else { finish("", "", "indefinido"); }
+      })
+      .catch(function () { finish("", "", "indefinido"); });
+  });
 })();
 </script>
 </body>
