@@ -20,8 +20,16 @@ n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
 document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2052696922066115');
-fbq('track','PageView');
-fbq('track','ViewContent',{content_name:'Resina Extreme 2 frascos',content_ids:['resina-extreme-2'],content_type:'product',value:109.99,currency:'BRL'});
+/* CAPI: reenvia o mesmo evento pelo servidor (Netlify Function) com o mesmo event_id do pixel, pra deduplicar e recuperar eventos perdidos pelo navegador */
+window.__eid=function(p){return p+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,10);};
+window.__capiSend=function(eventName,eventId,customData){try{var g=function(n){var m=document.cookie.match('(^|;)\\s*'+n+'\\s*=\\s*([^;]+)');return m?m.pop():'';};fetch('/.netlify/functions/capi',{method:'POST',headers:{'content-type':'application/json'},keepalive:true,body:JSON.stringify({event_name:eventName,event_id:eventId,event_source_url:location.href,custom_data:customData||{},fbp:g('_fbp'),fbc:g('_fbc')})}).catch(function(){});}catch(e){}};
+var __eidPV=window.__eid('PageView');
+fbq('track','PageView',{},{eventID:__eidPV});
+window.__capiSend('PageView',__eidPV);
+var __eidVC=window.__eid('ViewContent');
+var __vcData={content_name:'Resina Extreme 2 frascos',content_ids:['resina-extreme-2'],content_type:'product',value:109.99,currency:'BRL'};
+fbq('track','ViewContent',__vcData,{eventID:__eidVC});
+window.__capiSend('ViewContent',__eidVC,__vcData);
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2052696922066115&ev=PageView&noscript=1" /></noscript>
 <!-- End Meta Pixel -->
@@ -613,14 +621,17 @@ fbq('track','ViewContent',{content_name:'Resina Extreme 2 frascos',content_ids:[
       var kit = link.getAttribute("data-kit");
       var value = parseFloat(link.getAttribute("data-value")) || 0;
       if (window.fbq) {
-        fbq("track", "InitiateCheckout", {
+        var icData = {
           content_name: "Resina Extreme " + kit + (kit === "1" ? " frasco" : " frascos"),
           content_ids: ["resina-extreme-" + kit],
           content_type: "product",
           num_items: parseInt(kit, 10),
           value: value,
           currency: "BRL"
-        });
+        };
+        var eidIC = window.__eid ? window.__eid("InitiateCheckout") : undefined;
+        fbq("track", "InitiateCheckout", icData, eidIC ? { eventID: eidIC } : undefined);
+        if (eidIC && window.__capiSend) window.__capiSend("InitiateCheckout", eidIC, icData);
         fbq("trackCustom", "CliqueCheckout", { kit: kit, value: value, currency: "BRL" });
       }
     });
